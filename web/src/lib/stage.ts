@@ -1,6 +1,13 @@
 /** Where a market is on the way to being settled, in words a fan can read. */
 
-export type StageKind = "trading" | "reporting" | "window" | "council" | "ready" | "final";
+export type StageKind =
+  | "trading"
+  | "reporting"
+  | "stalled"
+  | "window"
+  | "council"
+  | "ready"
+  | "final";
 
 export interface StageInput {
   state: "open" | "proposed" | "disputed" | "ruled" | "finalized";
@@ -23,6 +30,7 @@ export interface Stage {
 export const STAGE_STEP: Record<StageKind, number> = {
   trading: 0,
   reporting: 1,
+  stalled: 1,
   window: 2,
   council: 2,
   ready: 3,
@@ -47,9 +55,13 @@ export function stageOf(input: StageInput, now: number): Stage {
         ? { kind: "council", label: "With the council", deadline }
         : { kind: "ready", label: "Ready to settle", deadline: null };
     }
-    case "open":
-      return now < input.endTs
-        ? { kind: "trading", label: "Open", deadline: input.endTs }
-        : { kind: "reporting", label: "Awaiting reports", deadline: input.endTs + input.reportGrace };
+    case "open": {
+      if (now < input.endTs) return { kind: "trading", label: "Open", deadline: input.endTs };
+      const deadline = input.endTs + input.reportGrace;
+      // Past the grace period anyone may hand the market to the council.
+      return now < deadline
+        ? { kind: "reporting", label: "Awaiting reports", deadline }
+        : { kind: "stalled", label: "No quorum", deadline: null };
+    }
   }
 }

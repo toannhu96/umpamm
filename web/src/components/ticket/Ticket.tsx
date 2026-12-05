@@ -8,7 +8,13 @@ import { errorMessage, formatCents, formatClock, formatTokens, toBaseUnits } fro
 import type { Fixture } from "../../lib/markets";
 import { quoteBuy, type Side } from "../../lib/pricing";
 import type { Stage } from "../../lib/stage";
-import { buyOutcome, claimWinnings, settleMarket, type SendTransaction } from "../../lib/trade";
+import {
+  buyOutcome,
+  claimWinnings,
+  sendToCouncil,
+  settleMarket,
+  type SendTransaction,
+} from "../../lib/trade";
 import type { WalletBalances } from "../../lib/wallet-balances";
 
 interface TicketProps {
@@ -29,10 +35,10 @@ const OUTCOME_YES = 1;
 const MAX_STAKE = 100_000;
 const QUICK_STAKES = [5, 20, 50];
 
+/** The typed stake in base units, or null when it is not a valid amount. */
 function parseStake(text: string): number | null {
-  if (!/^\d+(\.\d{1,6})?$/.test(text.trim())) return null;
-  const value = Number(text);
-  return value > 0 && value <= MAX_STAKE ? value : null;
+  const units = toBaseUnits(text);
+  return units !== null && units > 0 && units <= toBaseUnits(String(MAX_STAKE))! ? units : null;
 }
 
 export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps) {
@@ -45,8 +51,8 @@ export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps
   const { rule, resolution, pool } = fixture;
   const holdings = balances?.holdings[fixture.id] ?? { yes: 0, no: 0 };
   const stake = parseStake(stakeText);
-  const quote = stake !== null ? quoteBuy(pool, side, toBaseUnits(stake), now) : null;
-  const isShort = stake !== null && balances !== null && toBaseUnits(stake) > balances.collateral;
+  const quote = stake !== null ? quoteBuy(pool, side, stake, now) : null;
+  const isShort = stake !== null && balances !== null && stake > balances.collateral;
   const isBusy = progress.kind === "busy";
   const send: SendTransaction = (transaction) => sendTransaction(transaction, connection);
 
@@ -63,7 +69,7 @@ export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps
   const onBuy = (): void => {
     if (!publicKey || stake === null || !quote) return;
     run("Waiting for your wallet…", `Bought ${formatTokens(quote.output)} ${side.toUpperCase()} tickets.`, () =>
-      buyOutcome(fixture, publicKey, side, toBaseUnits(stake), quote.output, send),
+      buyOutcome(fixture, publicKey, side, stake, quote.output, send),
     );
   };
 
@@ -122,7 +128,7 @@ export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps
             </div>
           </div>
 
-          <p className="ticket__quote" id={`${stakeId}-quote`}>
+          <p className="ticket__quote" id={`${stakeId}-quote`} aria-live="polite">
             {stake === null && `Enter an amount up to ${MAX_STAKE.toLocaleString("en-US")}.`}
             {stake !== null && !quote && "No quote: this market has no liquidity."}
             {quote && (
@@ -167,6 +173,22 @@ export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps
           }
         >
           {publicKey ? "Settle this market" : "Connect a wallet to settle"}
+        </button>
+      )}
+
+      {stage.kind === "stalled" && (
+        <button
+          type="button"
+          className="button button--ink"
+          disabled={!publicKey || isBusy}
+          onClick={() =>
+            publicKey &&
+            run("Waiting for your wallet…", "Sent to the council.", () =>
+              sendToCouncil(fixture, publicKey, send),
+            )
+          }
+        >
+          {publicKey ? "Send to the council" : "Connect a wallet to escalate"}
         </button>
       )}
 

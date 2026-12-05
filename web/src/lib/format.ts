@@ -1,9 +1,18 @@
-import { COLLATERAL_DECIMALS } from "./chain";
+import { COLLATERAL_DECIMALS } from "./collateral";
 
 const COLLATERAL_UNIT = 10 ** COLLATERAL_DECIMALS;
 const LAMPORTS_PER_SOL = 1_000_000_000;
 
-export const toBaseUnits = (amount: number): number => Math.floor(amount * COLLATERAL_UNIT);
+/**
+ * A typed decimal amount as whole base units, or null when it is not a plain
+ * number with at most six decimals. Done on the text to avoid float rounding.
+ */
+export function toBaseUnits(text: string): number | null {
+  const match = /^(\d{1,9})(?:\.(\d{1,6}))?$/.exec(text.trim());
+  if (!match) return null;
+  const fraction = (match[2] ?? "").padEnd(COLLATERAL_DECIMALS, "0");
+  return Number(match[1]) * COLLATERAL_UNIT + Number(fraction);
+}
 
 export const formatTokens = (baseUnits: number | bigint, digits = 2): string =>
   (Number(baseUnits) / COLLATERAL_UNIT).toLocaleString("en-US", {

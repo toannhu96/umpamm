@@ -27,11 +27,14 @@ function challengeText(fixture: Fixture, stage: Stage, now: number): string {
   return `${formatDuration(officials.disputeWindow)} once a result is proposed.`;
 }
 
-function reportText(fixture: Fixture): string {
+function reportText(fixture: Fixture, stage: Stage): string {
   const { resolution, officials } = fixture;
   const reports = resolution.reports.slice(0, officials.reporters.length);
   const yes = countOf(reports, 1);
   const no = countOf(reports, 2);
+  if (stage.kind === "stalled") {
+    return `No quorum in time: ${yes} said YES, ${no} said NO. Anyone can send it to the council.`;
+  }
   if (yes + no === 0) return `${officials.quorum} of ${officials.reporters.length} reporters must agree.`;
   return `${yes} said YES, ${no} said NO. ${officials.quorum} must agree.`;
 }
@@ -53,7 +56,7 @@ export function SettlementLine({ fixture, stage, now }: SettlementLineProps) {
         ? `${formatClock(resolution.endTs)}, in ${formatDuration(resolution.endTs - now)}.`
         : `Closed ${formatClock(resolution.endTs)}.`,
     },
-    { title: "Reporters post", text: reportText(fixture) },
+    { title: "Reporters post", text: reportText(fixture, stage) },
     { title: "Challenge window", text: challengeText(fixture, stage, now) },
     { title: "Final", text: finalText(fixture, stage) },
   ];

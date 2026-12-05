@@ -19,6 +19,11 @@ describe("stageOf", () => {
     expect(stageOf(base, 1_000).deadline).to.equal(1_120);
   });
 
+  it("is stalled once the grace period ends without a proposal", () => {
+    expect(stageOf(base, 1_119).kind).to.equal("reporting");
+    expect(stageOf(base, 1_120)).to.deep.equal({ kind: "stalled", label: "No quorum", deadline: null });
+  });
+
   it("runs the challenge window from the proposal, then is ready to settle", () => {
     const proposed: StageInput = { ...base, state: "proposed", proposedAt: 1_010 };
     expect(stageOf(proposed, 1_069)).to.include({ kind: "window", deadline: 1_070 });

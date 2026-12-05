@@ -9,6 +9,7 @@ import {
   HEAVY_COMPUTE_UNITS,
   claimWinningsIx,
   ensureTraderAccountsIxs,
+  escalateIx,
   finalizeIx,
   swapIx,
 } from "../../../client/src/instructions";
@@ -91,4 +92,17 @@ export async function settleMarket(
     caller,
   );
   return sendAndConfirm(caller, [settle], send);
+}
+
+/** After the grace period with no quorum, anyone may hand a market to its council. */
+export async function sendToCouncil(
+  fixture: Fixture,
+  caller: PublicKey,
+  send: SendTransaction,
+): Promise<string> {
+  const escalate = await escalateIx(programs, {
+    market: fixture.resolution.market,
+    reporterSet: fixture.resolution.reporterSet,
+  });
+  return sendAndConfirm(caller, [escalate], send);
 }

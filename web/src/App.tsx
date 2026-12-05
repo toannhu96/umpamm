@@ -11,7 +11,7 @@ import { useSelection } from "./hooks/useSelection";
 import { loadFixtures, type Fixture } from "./lib/markets";
 import { loadWalletBalances } from "./lib/wallet-balances";
 
-const MARKET_REFRESH_MS = 20_000;
+const MARKET_REFRESH_MS = 30_000;
 const NO_FIXTURES: Fixture[] = [];
 
 export function App() {

@@ -16,7 +16,7 @@ Built for the Solana "Perps and Prediction Markets" hackathon (main track and th
 | Resolver program, 9 instructions | Built. 26 tests pass locally against the real pm-AMM and Metaplex programs. |
 | Reporter bots for ESPN, TheSportsDB, NHL | Built. 24 unit tests pass on recorded responses; all three feeds checked live. |
 | Devnet deploy and end-to-end run | Deployed. Both scenarios passed on 2026-12-05, 43 checks. See [Devnet results](#devnet-results). |
-| Web page | Not started. |
+| Web page | Built, runs locally. Buy, settle and claim were clicked through on devnet. Not deployed anywhere yet. |
 
 ## How a market is settled
 
@@ -106,7 +106,7 @@ Toolchain: Anchor 1.0.1, Solana (Agave) 3.0.14, surfpool 1.6.0, Rust 1.89, Node 
 pnpm install
 source scripts/env.sh
 anchor test          # 26 program tests on surfpool (fetches pm-AMM and Metaplex from devnet)
-pnpm test:unit       # 24 bot and rule tests
+pnpm test:unit       # 42 bot, rule and web tests
 pnpm e2e:devnet      # two scenarios on devnet; needs a funded keys/deployer.json
 ```
 
@@ -125,6 +125,21 @@ REPORTER_KEYPAIR=keys/reporter-espn.json FEED=espn REPORTER_SET=<set address> pn
 ```
 
 All keys live in the gitignored `keys/` folder. The bots and the end-to-end script refuse to run against mainnet.
+
+## The web page
+
+A scoreboard for resolver markets, in `web/` (Vite and React). It reads everything from devnet: each market's price, where it is on the way to being settled, who its reporters and council are and what they have said. A connected wallet can get test dollars, buy YES or NO, settle a market whose result can no longer change, send a market with no quorum to the council, and claim winnings.
+
+```bash
+pnpm web:dev                      # http://localhost:5173
+pnpm web:build                    # production build into web/dist
+pnpm market:create nhl:2026-12-05:TB@OTT:OTT 2026-12-06T00:00:00Z 100
+```
+
+- Scores on the page come from ESPN's public scoreboard. They are shown for context and never decide a market.
+- The public devnet RPC rate-limits. Set `VITE_RPC_URL` to another devnet endpoint if the board fails to load. That value ends up in the public bundle, so do not put a private key in it.
+- `market:create` makes a market that closes at the time you give, which must be the game's start, and seeds it with liquidity at 50%. Markets only settle if the three reporter bots are running after the game.
+- Checked by hand on 2026-12-05 with a throwaway wallet on devnet: faucet, buy (`5CtnDdnWFZThQL2oqgqm5A4iANQoGCS8kfjV2a4PePymTVh4E8E2Q3SLo4MLMNUpwgsiaDspbF7d6zhFXMJoButX`), settle (`4dcYo5s15EGNQJFxUWhGDDDENDrs3E415uhCF9uNiMN3YzGVQQdPKkTHGrHP99KyNZLUUEspYs3wzcEF8vcgTTnK`) and claim (`5tnifxVeLWakAwt716pYCwBdshA3pXPzBX7kYz4ceNST8aWTEMyZGRWZzBR7wawMvkaZC1xTHg1VCk2dLtvRiP3t`). Not checked: a real browser wallet extension, the "send to the council" button, Firefox and Safari, and automated accessibility or performance tools.
 
 ## Devnet results
 
@@ -292,7 +307,7 @@ Everything in this repository: the resolver program, the TypeScript client, the 
 - A security audit before any real money. One independent review was done during the hackathon; it is not an audit.
 - Making the resolver immutable or moving its upgrade key to a multisig.
 - Bonds that scale with the size of the market.
-- More leagues, and a web page for creating and trading markets.
+- More leagues (Utah is missing from the NHL team table), creating markets from the page, and hosting the page.
 
 ## Layout
 
@@ -303,6 +318,8 @@ bots/src/            rule format, feed parsers, reporter loop
 tests/               program tests (surfpool)
 bots/test/           bot unit tests and recorded feed responses
 e2e/devnet.ts        the devnet end-to-end run
+web/                 the scoreboard page
+scripts/             build, deploy and market-creation scripts
 idl/                 pm-AMM IDL (vendored) and the resolver IDL
 ```
 

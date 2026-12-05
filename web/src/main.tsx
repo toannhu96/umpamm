@@ -13,17 +13,23 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./App";
+import { WALLET_ERROR_EVENT } from "./components/masthead/WalletControl";
+import { errorMessage } from "./lib/format";
 
 // Installed wallets register themselves. The throwaway in-memory wallet is for
 // local development only and is never offered in a production build.
 const wallets: Adapter[] = import.meta.env.DEV ? [new UnsafeBurnerWalletAdapter()] : [];
+
+const onWalletError = (error: unknown): void => {
+  window.dispatchEvent(new CustomEvent(WALLET_ERROR_EVENT, { detail: errorMessage(error) }));
+};
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <WalletProvider wallets={wallets} autoConnect>
+    <WalletProvider wallets={wallets} autoConnect onError={onWalletError}>
       <App />
     </WalletProvider>
   </StrictMode>,

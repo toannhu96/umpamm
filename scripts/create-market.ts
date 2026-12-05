@@ -33,8 +33,8 @@ const KEYS_DIR = join(__dirname, "..", "keys");
 const MUSDC = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 const MUSDC_UNIT = 1_000_000;
 
-/** The reporter set used for markets on real upcoming games. */
-const LIVE_SET_ID = 2;
+/** The reporter set used for markets on real upcoming games; SET_ID picks another existing one. */
+const LIVE_SET_ID = Number(process.env.SET_ID ?? 2);
 const DISPUTE_WINDOW_SECONDS = 10 * 60;
 /** A game can run three hours or more after the market closes at its start. */
 const REPORT_GRACE_SECONDS = 8 * 60 * 60;
@@ -53,6 +53,7 @@ async function main(): Promise<void> {
   if (!ruleText || !closeText) {
     throw new Error("Usage: pnpm market:create <rule> <close time, ISO> [liquidity in mUSDC]");
   }
+  if (!Number.isInteger(LIVE_SET_ID) || LIVE_SET_ID < 0) throw new Error("SET_ID must be a whole number");
   const rule = parseRule(ruleText);
   const endTs = Math.floor(new Date(closeText).getTime() / 1000);
   const liquidity = Number(liquidityText ?? DEFAULT_LIQUIDITY);

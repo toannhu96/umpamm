@@ -12,6 +12,10 @@ interface WalletControlProps {
   onFunded: () => void;
 }
 
+/** Fired on `window` by the wallet provider's error handler, with a message. */
+export const WALLET_ERROR_EVENT = "umpamm:wallet-error";
+const FAUCET_SETTLE_MS = 4_000;
+
 type FaucetState = { kind: "idle" } | { kind: "busy" } | { kind: "done" } | { kind: "failed"; text: string };
 
 export function WalletControl({ balances, onFunded }: WalletControlProps) {
@@ -21,6 +25,21 @@ export function WalletControl({ balances, onFunded }: WalletControlProps) {
   const [faucet, setFaucet] = useState<FaucetState>({ kind: "idle" });
   const [connectError, setConnectError] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const address = publicKey?.toBase58() ?? null;
+
+  // A faucet message belongs to the wallet it was requested for.
+  useEffect(() => setFaucet({ kind: "idle" }), [address]);
+
+  // Wallets report a refused or failed connection through the provider.
+  useEffect(() => {
+    const onWalletError = (event: Event): void => {
+      setConnectError((event as CustomEvent<string>).detail);
+      setIsOpen(true);
+    };
+    window.addEventListener(WALLET_ERROR_EVENT, onWalletError);
+    return () => window.removeEventListener(WALLET_ERROR_EVENT, onWalletError);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -28,7 +47,9 @@ export function WalletControl({ balances, onFunded }: WalletControlProps) {
       if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -49,7 +70,8 @@ export function WalletControl({ balances, onFunded }: WalletControlProps) {
     requestTestDollars(publicKey.toBase58())
       .then(() => {
         setFaucet({ kind: "done" });
-        onFunded();
+        // The faucet answers before its transfer lands.
+        window.setTimeout(onFunded, FAUCET_SETTLE_MS);
       })
       .catch((cause: unknown) => setFaucet({ kind: "failed", text: errorMessage(cause) }));
   };
@@ -60,7 +82,8 @@ export function WalletControl({ balances, onFunded }: WalletControlProps) {
         type="button"
         className="wallet__toggle"
         aria-expanded={isOpen}
-        aria-controls="wallet-panel"
+        aria-controls={isOpen ? "wallet-panel" : undefined}
+        ref={toggleRef}
         onClick={() => setIsOpen((open) => !open)}
       >
         {publicKey ? shortKey(publicKey) : connecting ? "Connecting…" : "Connect wallet"}
@@ -69,6 +92,10 @@ export function WalletControl({ balances, onFunded }: WalletControlProps) {
         <div className="wallet__panel" id="wallet-panel">
           {publicKey ? (
             <>
+              <p className="wallet__address">
+                <span>Your address</span>
+                <code>{publicKey.toBase58()}</code>
+              </p>
               <dl className="wallet__balances">
                 <div>
                   <dt>{COLLATERAL_SYMBOL}</dt>

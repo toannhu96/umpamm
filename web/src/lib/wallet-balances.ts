@@ -17,6 +17,7 @@ export interface WalletBalances {
   holdings: Record<string, Holdings>;
 }
 
+/** The RPC limit for one getMultipleAccounts call. */
 const MAX_ACCOUNTS_PER_REQUEST = 100;
 
 function tokenAmount(data: Uint8Array | undefined): number {
@@ -24,27 +25,36 @@ function tokenAmount(data: Uint8Array | undefined): number {
   return Number(AccountLayout.decode(data).amount);
 }
 
+function chunk<T>(items: T[], size: number): T[][] {
+  return Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+    items.slice(index * size, (index + 1) * size),
+  );
+}
+
 export async function loadWalletBalances(
   owner: PublicKey,
   fixtures: Fixture[],
 ): Promise<WalletBalances> {
-  const shown = fixtures.slice(0, (MAX_ACCOUNTS_PER_REQUEST - 1) / 2);
-  const outcomeAccounts = shown.flatMap((fixture) => [
-    tokenAccount(deriveYesMint(fixture.resolution.market), owner),
-    tokenAccount(deriveNoMint(fixture.resolution.market), owner),
-  ]);
-  const [lamports, accounts] = await Promise.all([
+  // Index 0 is the collateral account, then a YES and a NO account per market.
+  const addresses = [
+    tokenAccount(COLLATERAL_MINT, owner),
+    ...fixtures.flatMap((fixture) => [
+      tokenAccount(deriveYesMint(fixture.resolution.market), owner),
+      tokenAccount(deriveNoMint(fixture.resolution.market), owner),
+    ]),
+  ];
+  const [lamports, ...pages] = await Promise.all([
     connection.getBalance(owner),
-    connection.getMultipleAccountsInfo([tokenAccount(COLLATERAL_MINT, owner), ...outcomeAccounts]),
+    ...chunk(addresses, MAX_ACCOUNTS_PER_REQUEST).map((page) =>
+      connection.getMultipleAccountsInfo(page),
+    ),
   ]);
+  const amounts = pages.flat().map((account) => tokenAmount(account?.data));
   const holdings = Object.fromEntries(
-    shown.map((fixture, index) => [
+    fixtures.map((fixture, index) => [
       fixture.id,
-      {
-        yes: tokenAmount(accounts[1 + index * 2]?.data),
-        no: tokenAmount(accounts[2 + index * 2]?.data),
-      },
+      { yes: amounts[1 + index * 2] ?? 0, no: amounts[2 + index * 2] ?? 0 },
     ]),
   );
-  return { lamports, collateral: tokenAmount(accounts[0]?.data), holdings };
+  return { lamports, collateral: amounts[0] ?? 0, holdings };
 }

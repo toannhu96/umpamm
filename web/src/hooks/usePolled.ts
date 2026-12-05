@@ -25,19 +25,24 @@ export function usePolled<T>(load: () => Promise<T>, intervalMs: number, key: st
     let isCurrent = true;
     setData(null);
     setIsLoading(true);
+    let latest = 0;
     const run = (): void => {
+      latest += 1;
+      const request = latest;
+      // A slower, older request must never overwrite a newer answer.
+      const isStale = (): boolean => !isCurrent || request !== latest;
       loadRef
         .current()
         .then((value) => {
-          if (!isCurrent) return;
+          if (isStale()) return;
           setData(value);
           setError(null);
         })
         .catch((cause: unknown) => {
-          if (isCurrent) setError(errorMessage(cause));
+          if (!isStale()) setError(errorMessage(cause));
         })
         .finally(() => {
-          if (isCurrent) setIsLoading(false);
+          if (!isStale()) setIsLoading(false);
         });
     };
     runRef.current = run;

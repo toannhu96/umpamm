@@ -201,3 +201,22 @@
 .wallet__option:hover {
   background: var(--paper-deep);
 }
+
+.wallet__address {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+.wallet__address span {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wallet__address code {
+  font-family: inherit;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}

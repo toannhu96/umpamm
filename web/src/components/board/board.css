@@ -155,6 +155,7 @@
 }
 
 .row--window .row__chip,
+.row--stalled .row__chip,
 .row--council .row__chip,
 .row--ready .row__chip {
   border-color: var(--flag);
