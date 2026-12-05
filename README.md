@@ -15,7 +15,7 @@ Built for the Solana "Perps and Prediction Markets" hackathon (main track and th
 |---|---|
 | Resolver program, 9 instructions | Built. 26 tests pass locally against the real pm-AMM and Metaplex programs. |
 | Reporter bots for ESPN, TheSportsDB, NHL | Built. 24 unit tests pass on recorded responses; all three feeds checked live. |
-| Devnet deploy and end-to-end run | **Not run yet.** See [Devnet results](#devnet-results). |
+| Devnet deploy and end-to-end run | Deployed. Both scenarios passed on 2026-12-05, 43 checks. See [Devnet results](#devnet-results). |
 | Web page | Not started. |
 
 ## How a market is settled
@@ -110,6 +110,14 @@ pnpm test:unit       # 24 bot and rule tests
 pnpm e2e:devnet      # two scenarios on devnet; needs a funded keys/deployer.json
 ```
 
+**Deploying needs a newer toolchain.** Devnet only accepts programs built as SBPF v3. Anchor 1.0.1 builds v0, so the deployed binary is built with `cargo-build-sbf` 4.2 or later and platform tools v1.56, and deployed with a Solana CLI 4.2 or later:
+
+```bash
+pnpm build:sbf                    # v3 build into target/deploy
+anchor test --skip-build          # run the 26 tests against that exact binary
+pnpm deploy:devnet                # refuses any cluster other than devnet
+```
+
 Run one reporter bot:
 
 ```bash
@@ -120,7 +128,158 @@ All keys live in the gitignored `keys/` folder. The bots and the end-to-end scri
 
 ## Devnet results
 
-Not run yet. This section will hold the unedited output of `pnpm e2e:devnet`: every transaction signature and balance check for both scenarios, including anything that failed or was skipped.
+Run on 2026-12-05 with `pnpm e2e:devnet` against the deployed program. Exit code 0, 43 checks passed, nothing skipped.
+
+- Deploy transaction: `4hcT3LezYT7T6DCsQraTL7Koq7r2r7Euoqyw8XU3Dit8sqK7Q6tTjpYRtJGE2Gr1h44Sto5xGsA6H2GrDeGKpZLc`
+- Market A (happy path): `HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B`, resolved YES
+- Market B (dispute path): `t85U1UamypbMC2PG7BzNMUCzgA4nxdqudYHe6YfRk8h`, resolved NO
+- Reporter set: `AY1CtejhafiowKP858k4VPmnecgkdfEdicYkpLzaSETH`
+
+After the run, both markets were read back from devnet separately from the test: `resolved = true`, the expected winning side, `authority` equal to the resolver address for that market, and that address holding 0 SOL.
+
+Things to know when reading the output:
+
+- In scenario A the ESPN and TheSportsDB bots reached the 2-of-3 quorum, so the NHL bot did not need to report. It sent the `finalize` transaction instead.
+- In scenario B the two wrong reports are sent by the test on purpose, using two reporter keys. The council votes are also sent by the test, after checking the NHL feed's answer.
+- Creating a market cost 0.0291 SOL on devnet. The local test measured 0.0447 SOL; the difference is not investigated yet.
+- The public devnet RPC answered "429 Too Many Requests" 40 times and the client retried. Those lines and three Node start-up warnings are removed below. The complete log is in [docs/devnet-run-2026-12-05.txt](docs/devnet-run-2026-12-05.txt).
+
+```
+== Setup (devnet, resolver E62ySUY4nMDN8mvaidbEPj4uoxiMMq4AA6hLfLaZn5qK)
+  payer GvbnxEQ4KRqrkHVDus27iaCZ6fNYCybxUBVTGrLSGYFS has 4.307305225 SOL
+  tx  fund 9 test wallets with SOL
+      2544fLSkDpsYAWUj9hqErsMMoQzTxGQ4pbmRqbcYrpz7YBT9ZAETESNNm1Vq3AVg6XZecHVsVn2dzfPaog8fMzVE
+  faucet: requesting mUSDC for 9avn2Nq1KSzSuM7nWPtxkbTwnNLmV9687SeYHE4nhSmq
+  faucet: requesting mUSDC for 2gg11pYMK8rsRgKi2tAnBXq5hDWNV4jVFLmc94gmEhP3
+  tx  create the creator's mUSDC account if missing
+      3X8B91hNTegWnV4Fhd94af2Pvih2RCACw6DDCMfnot9aVJLy23zde868i3Wfe3erm34e8bDNRgkzqb5rYM6wShRD
+  tx  create reporter set #1 (2 of 3 reporters, 2 of 3 council)
+      26Dktysd63VDVu9hYpmteAVWYRC5jbnUtbedhJsRw9Gg3ncr9kS1Tgz7SrjfuVtDiJ9LDqVPTUQsYwsLJXgFKCwp
+  reporter set AY1CtejhafiowKP858k4VPmnecgkdfEdicYkpLzaSETH
+
+== Create markets, add liquidity, trade
+  tx  [A] create_market by CPI, rule "nhl:2026-12-04:SJ@NYI:SJ"
+      2sHUkbMJusE3Y4cTBJZ8dvcXXvX8kCQo2F1yrj7SmCSTPNsyRE8qsxseaH3omF9wP8woq65PRktkfVhBnYqDGFCv
+    ok  [A] pm-AMM market.authority is the resolver PDA = 4EyUqwjAQ2YCFPaG1CCNQYa5MSrveFoBGwoTy9KbrVV1
+    ok  [A] authority PDA holds no SOL after creation = 0
+    ok  [A] fee account starts empty = 0
+    ok  [A] stored rule = nhl:2026-12-04:SJ@NYI:SJ
+    market HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B cost 0.029133375 SOL
+  tx  [B] create_market by CPI, rule "nhl:2026-12-04:SJ@NYI:NYI"
+      3FgHyNpZ76mj3LQR22MBCJF1UxgBYJfv5gGaygUTxJdHQXuRb9vznVg7BTMrWoCA28ysTian9yvb13MELmwLhFFz
+    ok  [B] pm-AMM market.authority is the resolver PDA = FNeQ4C2MNsPXGZmoexJUxEH7hkrSsTRq7weBxMsor4Cf
+    ok  [B] authority PDA holds no SOL after creation = 0
+    ok  [B] fee account starts empty = 0
+    ok  [B] stored rule = nhl:2026-12-04:SJ@NYI:NYI
+    market t85U1UamypbMC2PG7BzNMUCzgA4nxdqudYHe6YfRk8h cost 0.029133375 SOL
+  tx  [A] LP deposits 200 mUSDC
+      17ccz32TSYsm65ZEsAXN1sYxGX3js8fbUE56f2RUURWwneUGrj8bbnk8V15DKk7MAQwiCo8mRTev92BegDiN9ZN
+    ok  [A] LP mUSDC change = -200000000
+  tx  [A] trader swaps 20 mUSDC for YES
+      Qug5PsLtchQ5Czm9YcrL9pBr99Sckszo9zxnsxFTKPdWvHBJQBFKWKLkXhfdHFyojV21Bq7pfGmV3yvPBzLYGyE
+    ok  [A] trader mUSDC change = -20000000
+    ok  [A] trader received outcome tokens = true
+    ok  [A] creator fee accrued = 200000
+  tx  [B] LP deposits 100 mUSDC
+      5E3j2WNk146MAz31ccEj767guVNS3iCF2SrwD1c5XB3euAkgmmwVp2kPo8L3WEMN1DxEFogL6XogaDnXSdEZdVg6
+    ok  [B] LP mUSDC change = -100000000
+  tx  [B] trader swaps 10 mUSDC for NO
+      2WR93h1o7TaN1R6s3EmMCEsTSe91HWShNd4ZiS1qXjpTJ4Do8BXnyCX1hSLKFXBnfy99DzUpnLztkx7D6xz6HK4h
+    ok  [B] trader mUSDC change = -10000000
+    ok  [B] trader received outcome tokens = true
+    ok  [B] creator fee accrued = 100000
+    ok  [A] a report before the market ends is rejected with MarketNotEnded
+
+== Waiting for the markets to end (330 s)
+  314 s left
+  284 s left
+  253 s left
+  223 s left
+  193 s left
+  163 s left
+  132 s left
+  102 s left
+  72 s left
+  42 s left
+  12 s left
+
+== B. Dispute path: reporters propose the wrong result
+  tx  [B] reporter BW2J5TLv wrongly reports YES
+      4jJVeqsguyewmWhmdnVQKHDUKBDqVtCLBNKLqV2titvrw7mzLPEvGRrtrbXZwcqK4YCYAeQ9zxSQiaQcdowHm5ZV
+  tx  [B] reporter 7BwPfQMu wrongly reports YES
+      54LmkatT1y4Xvo4NtQp6iWVViYTbtnR8Ny1TuAeFWYiujoW1TA2axwJZvi6QeqWuy4xZmH28nigmE1McMczJ9pb6
+    ok  [B] state after two matching reports = proposed
+    ok  [B] two bonds held = 20000000
+    ok  [B] finalize inside the dispute window is rejected with TooEarly
+  tx  [B] a third party disputes and posts a bond
+      37WtQDy4ChoqpBYjGNpRphUydxus8JQv9dwA2BotUdpY3YvcFRXnf9YSR55xzGb9NmWYLTJ4vpHcmfDbsPtp9Dfs
+    ok  [B] disputer SOL change = -10000000
+    ok  [B] state after dispute = disputed
+    feeds say (1 yes, 2 no): {"espn":2,"thesportsdb":2,"nhl":2}
+    ok  [B] the NHL feed's answer for the rule (0 = no answer) = 2
+  tx  [B] council member 81soLhTE rules NO
+      2KMZfWXRpV1XaxR8YYKT6Cqkq3NUJ3M6zpcZGF69ST7cBRXHMK33AxTwC1tbkwWKQzpzoMthhEQNStb7b81Rc2Af
+  tx  [B] council member 2Kr65Cf5 rules NO
+      4nYbPq16GKntSmGsgfU4TtqX8dME96d48hea4GVatTZ7k5fUfVHECb4KEim9cYwjuNoHLPi85mm1DNJ2HH5UoMkY
+    ok  [B] state after council threshold = ruled
+  tx  [B] finalize: resolver PDA resolves the pm-AMM market by CPI
+      T27FivQ2SpzF4fHYd3Bekrvk63QKcrQZUHTesJzvaD4BpBNbULRzb1WM4pCzvEdFR2Y86FV14vKGE9gTAdJKP6k
+    ok  [B] pm-AMM market resolved = true
+    ok  [B] pm-AMM winning side (2 = NO) = 2
+  tx  [B] disputer claims own bond plus both wrong reporters' bonds
+      4sAm2EeyQ3W9iDBzXWd9DQqSJ1yH8gZtVrmfuJFcNSZ9EP2FqECobn5F4YLHBqwQmhafSoJssLuuwmUddKeH8PFF
+    ok  [B] disputer SOL change on claim = 30000000
+    ok  [B] wrong reporter BW2J5TLv claiming a bond is rejected with NothingToClaim
+    ok  [B] wrong reporter 7BwPfQMu claiming a bond is rejected with NothingToClaim
+  tx  [B] trader claims winnings for NO tokens
+      4wK18DVvUhmGWhjHttsbHUHpEfmevBrwAaSUvFrjKyq7vyKnuF6Wrbs4ygQ5BrUWw5VE6PGQGpMMvyZiCHSaw8ww
+    ok  [B] trader mUSDC change on claim = 19019986
+
+== A. Happy path: reporter bots read their feeds
+    bot espn: nhl:2026-12-04:SJ@NYI:SJ is {"status":"final","winner":"away"}
+    bot espn: report HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B 44nRMwbUikwd4fGCr6teto1xryQe9yHsynwpwP62jv7Z38rgjxys9Ytum2f9Yc9S5v8o8dQiugpkgWARCoQBrDb4
+  tx  [A] espn bot report (outcome 1)
+      44nRMwbUikwd4fGCr6teto1xryQe9yHsynwpwP62jv7Z38rgjxys9Ytum2f9Yc9S5v8o8dQiugpkgWARCoQBrDb4
+    bot thesportsdb: nhl:2026-12-04:SJ@NYI:SJ is {"status":"final","winner":"away"}
+    bot thesportsdb: report HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B 5yCVTw4BFJ93G4FdH16eTjgHtdmoz1vrecdB9gbpxugAyTeVMYkNsouHpG4TdyNsaiFwqe1EZEEuc96qVUPo2gXu
+  tx  [A] thesportsdb bot report (outcome 1)
+      5yCVTw4BFJ93G4FdH16eTjgHtdmoz1vrecdB9gbpxugAyTeVMYkNsouHpG4TdyNsaiFwqe1EZEEuc96qVUPo2gXu
+    reports per reporter (espn, thesportsdb, nhl): [1,1,0]
+    ok  [A] state after the bots ran = proposed
+    ok  [A] proposed outcome (1 = YES) = 1
+    ok  [A] reporters that posted a bond = 2
+    ok  [A] bonds held = 20000000
+
+== Waiting out the dispute window (60 s)
+    ok  [A] a dispute after the window is rejected with DisputeWindowClosed
+    bot nhl: finalize HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B 3oT9vvmcipCPcGD3KdTKksrKRnZfgNvjWFGMZbUP9MUJLLXEXLQT1ixJJ9DLkNPXK1ZRDy91HDM1N5sH6tF8MVoP
+    ok  [A] a bot finalized the market = 1
+  tx  [A] finalize: resolver PDA resolves the pm-AMM market by CPI
+      3oT9vvmcipCPcGD3KdTKksrKRnZfgNvjWFGMZbUP9MUJLLXEXLQT1ixJJ9DLkNPXK1ZRDy91HDM1N5sH6tF8MVoP
+    ok  [A] pm-AMM market resolved = true
+    ok  [A] pm-AMM winning side (1 = YES) = 1
+  tx  [A] trader claims winnings for YES tokens
+      4D4hJhgcR5ULvFte66J3hxBbjL2Uvj1Ss8zt293xYzp8stcDquCWGYqRPcKi3KAuaUVGtt3Dm8wUkuJMEnkXS7ND
+    ok  [A] trader mUSDC change on claim = 38046855
+  tx  [A] espn reporter claims its bond
+      srH5Wb7i6V4UktEeDgReSpZRevFW1dyphapxonMXbcbyXncp5wnrgzaRwS3EJywix6gjx8chLNfrCWhhbQxxt9W
+    ok  [A] espn reporter SOL change on claim = 10000000
+  tx  [A] thesportsdb reporter claims its bond
+      hQ9CTMLwk52A9YWc1Je7e1bd6B6CbCgDMw5vxBadJYnKkZSXbmEBL2VbV4MZiLP76bd1gMvdKdbbYN1sjZyMA8L
+    ok  [A] thesportsdb reporter SOL change on claim = 10000000
+
+== Creator fees
+  tx  [A] withdraw_fees to the market creator
+      5U9fKU7VQnKJxwRiDfC3q3eNuAw3EUUgrTxPXkXKeMBycEcD4hDcrmAzVX2MqLxSvPYR1mGLiA3HkoxbgeGgkJx
+    ok  [A] creator mUSDC change = 200000
+  tx  [B] withdraw_fees to the market creator
+      2u4vJsWeBUuhCyXUH7uoug9Tmm3pLoWJnDfmRj5Wxr6uq37YwAEZqgeAWSw9o86sXcCFS1RbEYmLh7VwD31dwCrt
+    ok  [B] creator mUSDC change = 100000
+
+PASS: both scenarios completed, 43 checks.
+  A HEt8EtpPHqDvMc4hyHjx7mHrZEQpPfGyoA9wBAhGV3B
+  B t85U1UamypbMC2PG7BzNMUCzgA4nxdqudYHe6YfRk8h
+```
 
 ## Built during the hackathon
 

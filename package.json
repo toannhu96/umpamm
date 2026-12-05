@@ -6,6 +6,8 @@
   "description": "Resolver for Predict pm-AMM markets: reporter quorum, dispute window and council, with sports reporter bots.",
   "scripts": {
     "build": "anchor build && cp target/idl/resolver.json idl/resolver.json",
+    "build:sbf": "scripts/build-deploy.sh",
+    "deploy:devnet": "scripts/build-deploy.sh deploy",
     "test": "anchor test",
     "test:unit": "ts-mocha -p ./tsconfig.json bots/test/*.test.ts",
     "typecheck": "tsc --noEmit -p ./tsconfig.json",
