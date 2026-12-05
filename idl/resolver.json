@@ -1,0 +1,1012 @@
+{
+  "address": "E62ySUY4nMDN8mvaidbEPj4uoxiMMq4AA6hLfLaZn5qK",
+  "metadata": {
+    "name": "resolver",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Reporter-quorum resolver for Predict pm-AMM markets"
+  },
+  "instructions": [
+    {
+      "name": "claim_bond",
+      "docs": [
+        "A reporter or disputer pulls what the outcome owes them."
+      ],
+      "discriminator": [
+        173,
+        34,
+        157,
+        61,
+        45,
+        120,
+        246,
+        11
+      ],
+      "accounts": [
+        {
+          "name": "claimant",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "council_rule",
+      "docs": [
+        "A council member votes on a disputed market."
+      ],
+      "discriminator": [
+        12,
+        165,
+        244,
+        228,
+        77,
+        45,
+        146,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "member",
+          "signer": true
+        },
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_market",
+      "docs": [
+        "Create a pm-AMM market whose authority is a PDA of this program."
+      ],
+      "discriminator": [
+        103,
+        226,
+        97,
+        235,
+        200,
+        188,
+        251,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "reporter_set"
+        },
+        {
+          "name": "resolution",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  115,
+                  111,
+                  108,
+                  117,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "The pm-AMM `market.authority`. System-owned, holds no data, and only",
+            "this program can sign for it."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "market_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "market_id"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                230,
+                11,
+                216,
+                166,
+                97,
+                199,
+                123,
+                207,
+                167,
+                171,
+                211,
+                156,
+                233,
+                61,
+                237,
+                53,
+                57,
+                36,
+                9,
+                216,
+                222,
+                103,
+                112,
+                255,
+                94,
+                34,
+                20,
+                176,
+                230,
+                154,
+                132,
+                194
+              ]
+            }
+          }
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "yes_mint",
+          "writable": true
+        },
+        {
+          "name": "no_mint",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "yes_metadata",
+          "writable": true
+        },
+        {
+          "name": "no_metadata",
+          "writable": true
+        },
+        {
+          "name": "fee_account",
+          "docs": [
+            "mint; the associated token program checks the address. pm-AMM pays the",
+            "creator's share of swap fees here."
+          ],
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "market_id",
+          "type": "u64"
+        },
+        {
+          "name": "end_ts",
+          "type": "i64"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "initial_price_bps",
+          "type": "u16"
+        },
+        {
+          "name": "rule",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "create_reporter_set",
+      "docs": [
+        "Register an immutable set of reporters and council members."
+      ],
+      "discriminator": [
+        91,
+        168,
+        239,
+        86,
+        248,
+        124,
+        253,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "reporter_set",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "creator"
+              },
+              {
+                "kind": "arg",
+                "path": "params.set_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "ReporterSetParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dispute",
+      "docs": [
+        "Anyone freezes a proposed outcome inside the dispute window."
+      ],
+      "discriminator": [
+        216,
+        92,
+        128,
+        146,
+        202,
+        85,
+        135,
+        73
+      ],
+      "accounts": [
+        {
+          "name": "disputer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "escalate",
+      "docs": [
+        "Anyone hands a market without quorum to the council after the grace period."
+      ],
+      "discriminator": [
+        123,
+        99,
+        100,
+        10,
+        66,
+        238,
+        154,
+        23
+      ],
+      "accounts": [
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "finalize",
+      "docs": [
+        "Anyone settles the pm-AMM market once the outcome can no longer change."
+      ],
+      "discriminator": [
+        171,
+        61,
+        218,
+        56,
+        127,
+        115,
+        12,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        },
+        {
+          "name": "authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "resolution.market_id",
+                "account": "Resolution"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "relations": [
+            "resolution"
+          ]
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "report",
+      "docs": [
+        "A reporter posts a bond and an outcome (1 = yes, 2 = no) after the end."
+      ],
+      "discriminator": [
+        96,
+        121,
+        245,
+        84,
+        178,
+        45,
+        48,
+        91
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "resolution",
+          "writable": true
+        },
+        {
+          "name": "reporter_set",
+          "relations": [
+            "resolution"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_fees",
+      "docs": [
+        "Send the creator's share of swap fees to the market's creator."
+      ],
+      "discriminator": [
+        198,
+        212,
+        171,
+        109,
+        144,
+        215,
+        174,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "resolution"
+        },
+        {
+          "name": "authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "resolution.market_id",
+                "account": "Resolution"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_account",
+          "writable": true
+        },
+        {
+          "name": "creator_token",
+          "docs": [
+            "Fees can only go to the person who created the market."
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ReporterSet",
+      "discriminator": [
+        130,
+        12,
+        248,
+        208,
+        161,
+        196,
+        59,
+        186
+      ]
+    },
+    {
+      "name": "Resolution",
+      "discriminator": [
+        31,
+        13,
+        235,
+        201,
+        17,
+        66,
+        5,
+        138
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidReporterSet",
+      "msg": "Reporter set is invalid: check sizes, quorum, threshold and duplicate keys"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidWindow",
+      "msg": "Time windows must be positive"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidRule",
+      "msg": "Rule must be 1 to 128 bytes"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidOutcome",
+      "msg": "Outcome must be yes or no"
+    },
+    {
+      "code": 6004,
+      "name": "NotReporter",
+      "msg": "Signer is not a reporter in this market's set"
+    },
+    {
+      "code": 6005,
+      "name": "NotCouncil",
+      "msg": "Signer is not a council member in this market's set"
+    },
+    {
+      "code": 6006,
+      "name": "AlreadyActed",
+      "msg": "This key has already reported or voted"
+    },
+    {
+      "code": 6007,
+      "name": "MarketNotEnded",
+      "msg": "The market has not reached its end time"
+    },
+    {
+      "code": 6008,
+      "name": "WrongState",
+      "msg": "The market is not in the state this instruction needs"
+    },
+    {
+      "code": 6009,
+      "name": "DisputeWindowClosed",
+      "msg": "The dispute window has closed"
+    },
+    {
+      "code": 6010,
+      "name": "TooEarly",
+      "msg": "It is too early for this step"
+    },
+    {
+      "code": 6011,
+      "name": "NothingToClaim",
+      "msg": "Nothing to claim for this signer"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidFeeDestination",
+      "msg": "Fee destination must be the market creator's token account"
+    },
+    {
+      "code": 6013,
+      "name": "AccountMismatch",
+      "msg": "Account does not match the market"
+    },
+    {
+      "code": 6014,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "ReporterSet",
+      "docs": [
+        "An immutable group of reporters and a council. Anyone can register one;",
+        "a market's creator chooses which set resolves the market."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "set_id",
+            "type": "u64"
+          },
+          {
+            "name": "reporters",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "quorum",
+            "docs": [
+              "Matching reports needed to propose an outcome."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "council",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "council_threshold",
+            "docs": [
+              "Matching council votes needed to rule on a disputed market."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "dispute_window",
+            "docs": [
+              "Seconds a proposed outcome can be disputed."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "report_grace",
+            "docs": [
+              "Seconds after `end_ts` before a market without quorum can be escalated."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "council_timeout",
+            "docs": [
+              "Seconds the council has to rule before a disputed proposal stands."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bond_lamports",
+            "docs": [
+              "Bond in lamports posted by each reporter and by a disputer."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReporterSetParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "set_id",
+            "type": "u64"
+          },
+          {
+            "name": "reporters",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "quorum",
+            "type": "u8"
+          },
+          {
+            "name": "council",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "council_threshold",
+            "type": "u8"
+          },
+          {
+            "name": "dispute_window",
+            "type": "i64"
+          },
+          {
+            "name": "report_grace",
+            "type": "i64"
+          },
+          {
+            "name": "council_timeout",
+            "type": "i64"
+          },
+          {
+            "name": "bond_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Resolution",
+      "docs": [
+        "Per-market resolution record. Also holds all bonds as lamports."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_id",
+            "type": "u64"
+          },
+          {
+            "name": "reporter_set",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "rule",
+            "docs": [
+              "What the market asks, in a form reporters can check. Never changes."
+            ],
+            "type": "string"
+          },
+          {
+            "name": "state",
+            "type": {
+              "defined": {
+                "name": "ResolutionState"
+              }
+            }
+          },
+          {
+            "name": "proposed_outcome",
+            "docs": [
+              "Outcome proposed by reporter quorum (0 if none)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "proposed_at",
+            "type": "i64"
+          },
+          {
+            "name": "disputed_at",
+            "type": "i64"
+          },
+          {
+            "name": "final_outcome",
+            "docs": [
+              "Outcome sent to pm-AMM (0 until ruled or finalized)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reports",
+            "docs": [
+              "One slot per reporter in the set, same order: 0 none, 1 yes, 2 no."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "reporter_claimed",
+            "type": {
+              "array": [
+                "bool",
+                5
+              ]
+            }
+          },
+          {
+            "name": "council_votes",
+            "docs": [
+              "One slot per council member in the set, same order."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "disputer",
+            "docs": [
+              "Default key when nobody disputed."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "disputer_claimed",
+            "type": "bool"
+          },
+          {
+            "name": "disputer_refund_only",
+            "docs": [
+              "True when the council timed out: the disputer gets the bond back."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bond_lamports",
+            "docs": [
+              "Bond size copied from the set at creation."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "payout_per_winner",
+            "docs": [
+              "Lamports each correct party can claim, set by `finalize`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "authority_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ResolutionState",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Proposed"
+          },
+          {
+            "name": "Disputed"
+          },
+          {
+            "name": "Ruled"
+          },
+          {
+            "name": "Finalized"
+          }
+        ]
+      }
+    }
+  ]
+}

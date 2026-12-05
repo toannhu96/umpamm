@@ -1,0 +1,13 @@
+keys/
+.env
+.env.*
+target/
+node_modules/
+.reference/
+.anchor/
+.surfpool/
+test-ledger/
+dist/
+*.log
+.DS_Store
+.logs/
