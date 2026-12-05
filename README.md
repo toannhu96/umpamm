@@ -16,7 +16,7 @@ Built for the Solana "Perps and Prediction Markets" hackathon (main track and th
 | Resolver program, 9 instructions | Built. 26 tests pass locally against the real pm-AMM and Metaplex programs. |
 | Reporter bots for ESPN, TheSportsDB, NHL | Built. 24 unit tests pass on recorded responses; all three feeds checked live. |
 | Devnet deploy and end-to-end run | Deployed. Both scenarios passed on 2026-12-05, 43 checks. See [Devnet results](#devnet-results). |
-| Web page | Built, runs locally. Buy, settle and claim were clicked through on devnet. Not deployed anywhere yet. |
+| Web page | Built and ready to host as a static site. Buy, settle and claim were clicked through on devnet. Not deployed anywhere yet. |
 
 ## How a market is settled
 
@@ -140,6 +140,15 @@ pnpm market:create nhl:2026-12-05:TB@OTT:OTT 2026-12-06T00:00:00Z 100
 - The public devnet RPC rate-limits. Set `VITE_RPC_URL` to another devnet endpoint if the board fails to load. That value ends up in the public bundle, so do not put a private key in it.
 - `market:create` makes a market that closes at the time you give, which must be the game's start, and seeds it with liquidity at 50%. Markets only settle if the three reporter bots are running after the game.
 - Checked by hand on 2026-12-05 with a throwaway wallet on devnet: faucet, buy (`5CtnDdnWFZThQL2oqgqm5A4iANQoGCS8kfjV2a4PePymTVh4E8E2Q3SLo4MLMNUpwgsiaDspbF7d6zhFXMJoButX`), settle (`4dcYo5s15EGNQJFxUWhGDDDENDrs3E415uhCF9uNiMN3YzGVQQdPKkTHGrHP99KyNZLUUEspYs3wzcEF8vcgTTnK`) and claim (`5tnifxVeLWakAwt716pYCwBdshA3pXPzBX7kYz4ceNST8aWTEMyZGRWZzBR7wawMvkaZC1xTHg1VCk2dLtvRiP3t`). Not checked: a real browser wallet extension, the "send to the council" button, Firefox and Safari, and automated accessibility or performance tools.
+
+### Hosting the page
+
+The page is a static site: `pnpm web:build` writes it to `web/dist`, and any static host can serve that folder. It has not been deployed yet.
+
+- `vercel.json` sets the build command, the output folder and security headers for Vercel. It has not been tried on Vercel.
+- The build adds a Content Security Policy to the page itself, so it applies on any host. It allows connections only to the devnet RPC, ESPN's scoreboard and the mUSDC faucet. If you build with `VITE_RPC_URL`, that endpoint is allowed instead of the public one.
+- `pnpm web:preview` serves the built page at http://localhost:4173. Checked there on 2026-12-05: markets, scores, fonts and quotes load with nothing blocked by the policy.
+- A visitor needs a Solana wallet extension set to devnet and a little devnet SOL for fees.
 
 ## Devnet results
 

@@ -15,7 +15,8 @@
     "e2e:devnet": "tsx e2e/devnet.ts",
     "web:dev": "vite --config web/vite.config.ts",
     "web:build": "tsc --noEmit -p web/tsconfig.json && vite build --config web/vite.config.ts",
-    "market:create": "tsx scripts/create-market.ts"
+    "market:create": "tsx scripts/create-market.ts",
+    "web:preview": "vite preview --config web/vite.config.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.1",
@@ -45,5 +46,9 @@
     "typescript": "^5.7.3",
     "vite": "^8.4.1",
     "vite-plugin-node-polyfills": "^0.28.0"
+  },
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=20"
   }
 }

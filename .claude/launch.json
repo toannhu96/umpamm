@@ -4,8 +4,18 @@
     {
       "name": "umpamm-web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["web:dev"],
+      "runtimeArgs": [
+        "web:dev"
+      ],
       "port": 5173
+    },
+    {
+      "name": "umpamm-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "web:preview"
+      ],
+      "port": 4173
     }
   ]
 }
