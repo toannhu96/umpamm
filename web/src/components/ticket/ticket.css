@@ -1,0 +1,155 @@
+.ticket {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 2px solid var(--ink);
+  background:
+    radial-gradient(circle at 0 50%, var(--card) 0.55rem, transparent 0.6rem) left / 1rem 2rem repeat-y,
+    var(--paper);
+}
+
+.ticket > .sheet__kicker {
+  margin-bottom: 0;
+}
+
+.ticket__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ticket__sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.ticket__side {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ticket__side input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+
+.ticket__side span {
+  display: grid;
+  gap: 0.1rem;
+  height: 100%;
+  padding: var(--space-3);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) linear;
+}
+
+.ticket__side b {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.ticket__side:hover span {
+  transform: translateY(-2px);
+}
+
+.ticket__side input:focus-visible + span {
+  outline: 3px solid var(--flag);
+  outline-offset: 2px;
+}
+
+.ticket__side--yes input:checked + span {
+  border-color: var(--yes);
+  background: var(--yes-tint);
+  color: var(--ink);
+}
+
+.ticket__side--no input:checked + span {
+  border-color: var(--no);
+  background: var(--no-tint);
+  color: var(--ink);
+}
+
+.ticket__stake {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-2) var(--space-3);
+}
+
+.ticket__stake label {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.ticket__stake input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.ticket__stake input[aria-invalid="true"] {
+  border-color: var(--no);
+}
+
+.ticket__quick {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.ticket__quick button {
+  min-width: 2.75rem;
+  min-height: 3rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 600;
+}
+
+.ticket__quick button:hover {
+  background: var(--paper-deep);
+}
+
+.ticket__quote,
+.ticket__closed,
+.ticket__holding {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.ticket__quote {
+  min-height: 3em;
+}
+
+.ticket__quote b,
+.ticket__holding b {
+  color: var(--ink);
+}
+
+.ticket__status {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.ticket__status:empty {
+  display: none;
+}
+
+.ticket__status--error {
+  color: var(--no);
+}

@@ -41,15 +41,22 @@ export interface ResolutionView {
 
 export interface PmMarketView {
   authority: PublicKey;
+  startTs: number;
   endTs: number;
   resolved: boolean;
   /** 0 unresolved, 1 yes, 2 no. */
   winningSide: number;
+  /** Pricing inputs as plain numbers, in collateral base units (display only). */
+  lZero: number;
+  reserveYes: number;
+  reserveNo: number;
+  lastAccrualTs: number;
 }
 
 interface RawAccounts {
   [name: string]: {
     fetch(address: PublicKey): Promise<Record<string, unknown>>;
+    fetchMultiple(addresses: PublicKey[]): Promise<(Record<string, unknown> | null)[]>;
     all(filters?: unknown[]): Promise<{ publicKey: PublicKey; account: Record<string, unknown> }[]>;
   };
 }
@@ -123,14 +130,53 @@ export async function fetchResolutionsForSet(
   return found.map(({ publicKey, account }) => toResolution(publicKey, account));
 }
 
-export async function fetchPmMarket({ pmAmm }: Programs, market: PublicKey): Promise<PmMarketView> {
-  const raw = await accountsOf(pmAmm).market.fetch(market);
+/** Every market created through the resolver, whatever its reporter set. */
+export async function fetchAllResolutions({ resolver }: Programs): Promise<ResolutionView[]> {
+  const found = await accountsOf(resolver).resolution.all();
+  return found.map(({ publicKey, account }) => toResolution(publicKey, account));
+}
+
+export async function fetchReporterSets(
+  { resolver }: Programs,
+  addresses: PublicKey[],
+): Promise<(ReporterSetView | null)[]> {
+  const found = await accountsOf(resolver).reporterSet.fetchMultiple(addresses);
+  return found.map((raw, index) => (raw ? toReporterSet(addresses[index], raw) : null));
+}
+
+const FIXED_FRACTION_BITS = 48;
+
+/** pm-AMM stores reserves and liquidity as I80F48 fixed point. */
+function fixedToNumber(value: unknown): number {
+  const raw = BigInt((value as BN).toString());
+  const scale = BigInt(1) << BigInt(FIXED_FRACTION_BITS);
+  return Number(raw / scale) + Number(raw % scale) / 2 ** FIXED_FRACTION_BITS;
+}
+
+function toPmMarket(raw: Record<string, unknown>): PmMarketView {
   return {
     authority: raw.authority as PublicKey,
+    startTs: num(raw.startTs),
     endTs: num(raw.endTs),
     resolved: raw.resolved as boolean,
     winningSide: raw.winningSide as number,
+    lZero: fixedToNumber(raw.lZero),
+    reserveYes: fixedToNumber(raw.reserveYes),
+    reserveNo: fixedToNumber(raw.reserveNo),
+    lastAccrualTs: num(raw.lastAccrualTs),
   };
+}
+
+export async function fetchPmMarket({ pmAmm }: Programs, market: PublicKey): Promise<PmMarketView> {
+  return toPmMarket(await accountsOf(pmAmm).market.fetch(market));
+}
+
+export async function fetchPmMarkets(
+  { pmAmm }: Programs,
+  markets: PublicKey[],
+): Promise<(PmMarketView | null)[]> {
+  const found = await accountsOf(pmAmm).market.fetchMultiple(markets);
+  return found.map((raw) => (raw ? toPmMarket(raw) : null));
 }
 
 /** The cluster's own clock, which is what the programs compare against. */

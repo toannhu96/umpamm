@@ -9,26 +9,41 @@
     "build:sbf": "scripts/build-deploy.sh",
     "deploy:devnet": "scripts/build-deploy.sh deploy",
     "test": "anchor test",
-    "test:unit": "ts-mocha -p ./tsconfig.json bots/test/*.test.ts",
-    "typecheck": "tsc --noEmit -p ./tsconfig.json",
+    "test:unit": "ts-mocha -p ./tsconfig.json bots/test/*.test.ts web/test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ./tsconfig.json && tsc --noEmit -p web/tsconfig.json",
     "bot": "tsx bots/src/reporter.ts",
-    "e2e:devnet": "tsx e2e/devnet.ts"
+    "e2e:devnet": "tsx e2e/devnet.ts",
+    "web:dev": "vite --config web/vite.config.ts",
+    "web:build": "tsc --noEmit -p web/tsconfig.json && vite build --config web/vite.config.ts",
+    "market:create": "tsx scripts/create-market.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.1",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
     "@solana/spl-token": "^0.4.14",
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-react": "^0.15.40",
     "@solana/web3.js": "^1.98.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@solana/wallet-adapter-unsafe-burner": "^0.1.13",
     "@types/chai": "^4.3.0",
     "@types/mocha": "^9.0.0",
     "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "chai": "^4.3.4",
     "mocha": "^9.0.3",
     "ts-mocha": "^10.0.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vite": "^8.4.1",
+    "vite-plugin-node-polyfills": "^0.28.0"
   }
 }

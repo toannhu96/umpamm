@@ -1,0 +1,82 @@
+.officials {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.officials > .sheet__kicker {
+  margin-bottom: 0;
+}
+
+.officials__warning {
+  max-width: 62ch;
+  padding-left: var(--space-3);
+  border-left: 0.25rem solid var(--flag);
+  font-size: var(--text-sm);
+}
+
+.officials__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.officials__roster h4 {
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.officials__roster li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+.officials__call {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.officials__call--yes {
+  color: var(--yes);
+}
+
+.officials__call--no {
+  color: var(--no);
+}
+
+.officials__terms {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.officials__terms dt {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+.officials__terms dd {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.officials__note {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 40rem) {
+  .officials__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .officials__terms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
