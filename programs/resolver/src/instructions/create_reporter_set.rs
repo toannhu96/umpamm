@@ -47,7 +47,12 @@ fn has_duplicates(keys: &[Pubkey]) -> bool {
 
 pub fn handler(ctx: Context<CreateReporterSet>, params: ReporterSetParams) -> Result<()> {
     require!(
-        is_valid_group(params.reporters.len(), params.quorum, MAX_REPORTERS, MIN_QUORUM),
+        is_valid_group(
+            params.reporters.len(),
+            params.quorum,
+            MAX_REPORTERS,
+            MIN_QUORUM
+        ),
         ResolverError::InvalidReporterSet
     );
     require!(
@@ -66,12 +71,25 @@ pub fn handler(ctx: Context<CreateReporterSet>, params: ReporterSetParams) -> Re
         .chain(params.council.iter())
         .copied()
         .collect();
-    require!(!has_duplicates(&all_keys), ResolverError::InvalidReporterSet);
     require!(
-        params.dispute_window > 0 && params.report_grace > 0 && params.council_timeout > 0,
+        !has_duplicates(&all_keys),
+        ResolverError::InvalidReporterSet
+    );
+    let windows = [
+        params.dispute_window,
+        params.report_grace,
+        params.council_timeout,
+    ];
+    require!(
+        windows
+            .iter()
+            .all(|window| (MIN_WINDOW_SECS..=MAX_WINDOW_SECS).contains(window)),
         ResolverError::InvalidWindow
     );
-    require!(params.bond_lamports > 0, ResolverError::InvalidReporterSet);
+    require!(
+        params.bond_lamports >= MIN_BOND_LAMPORTS,
+        ResolverError::InvalidBond
+    );
 
     let set = &mut ctx.accounts.reporter_set;
     set.creator = ctx.accounts.creator.key();

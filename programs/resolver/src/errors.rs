@@ -4,8 +4,14 @@ use anchor_lang::prelude::*;
 pub enum ResolverError {
     #[msg("Reporter set is invalid: check sizes, quorum, threshold and duplicate keys")]
     InvalidReporterSet,
-    #[msg("Time windows must be positive")]
+    #[msg("Time windows must be between 30 seconds and 30 days")]
     InvalidWindow,
+    #[msg("Bond is below the minimum")]
+    InvalidBond,
+    #[msg("The council's time to rule has passed")]
+    CouncilTimedOut,
+    #[msg("A council member cannot dispute a market they would rule on")]
+    CouncilCannotDispute,
     #[msg("Rule must be 1 to 128 bytes")]
     InvalidRule,
     #[msg("Outcome must be yes or no")]

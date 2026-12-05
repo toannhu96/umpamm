@@ -645,70 +645,85 @@
     {
       "code": 6001,
       "name": "InvalidWindow",
-      "msg": "Time windows must be positive"
+      "msg": "Time windows must be between 30 seconds and 30 days"
     },
     {
       "code": 6002,
+      "name": "InvalidBond",
+      "msg": "Bond is below the minimum"
+    },
+    {
+      "code": 6003,
+      "name": "CouncilTimedOut",
+      "msg": "The council's time to rule has passed"
+    },
+    {
+      "code": 6004,
+      "name": "CouncilCannotDispute",
+      "msg": "A council member cannot dispute a market they would rule on"
+    },
+    {
+      "code": 6005,
       "name": "InvalidRule",
       "msg": "Rule must be 1 to 128 bytes"
     },
     {
-      "code": 6003,
+      "code": 6006,
       "name": "InvalidOutcome",
       "msg": "Outcome must be yes or no"
     },
     {
-      "code": 6004,
+      "code": 6007,
       "name": "NotReporter",
       "msg": "Signer is not a reporter in this market's set"
     },
     {
-      "code": 6005,
+      "code": 6008,
       "name": "NotCouncil",
       "msg": "Signer is not a council member in this market's set"
     },
     {
-      "code": 6006,
+      "code": 6009,
       "name": "AlreadyActed",
       "msg": "This key has already reported or voted"
     },
     {
-      "code": 6007,
+      "code": 6010,
       "name": "MarketNotEnded",
       "msg": "The market has not reached its end time"
     },
     {
-      "code": 6008,
+      "code": 6011,
       "name": "WrongState",
       "msg": "The market is not in the state this instruction needs"
     },
     {
-      "code": 6009,
+      "code": 6012,
       "name": "DisputeWindowClosed",
       "msg": "The dispute window has closed"
     },
     {
-      "code": 6010,
+      "code": 6013,
       "name": "TooEarly",
       "msg": "It is too early for this step"
     },
     {
-      "code": 6011,
+      "code": 6014,
       "name": "NothingToClaim",
       "msg": "Nothing to claim for this signer"
     },
     {
-      "code": 6012,
+      "code": 6015,
       "name": "InvalidFeeDestination",
       "msg": "Fee destination must be the market creator's token account"
     },
     {
-      "code": 6013,
+      "code": 6016,
       "name": "AccountMismatch",
       "msg": "Account does not match the market"
     },
     {
-      "code": 6014,
+      "code": 6017,
       "name": "MathOverflow",
       "msg": "Arithmetic overflow"
     }

@@ -210,6 +210,19 @@ describe("resolver", () => {
       const params = { ...setParams(13, reporters.map((r) => r.publicKey), 2), disputeWindow: 0 };
       await expectError(attempt(params), "InvalidWindow");
     });
+
+    it("rejects a window long enough to park a market for years", async () => {
+      const params = {
+        ...setParams(14, reporters.map((r) => r.publicKey), 2),
+        councilTimeout: 366 * 24 * 60 * 60,
+      };
+      await expectError(attempt(params), "InvalidWindow");
+    });
+
+    it("rejects a bond too small to deter anyone", async () => {
+      const params = { ...setParams(15, reporters.map((r) => r.publicKey), 2), bondLamports: 1 };
+      await expectError(attempt(params), "InvalidBond");
+    });
   });
 
   describe("create_market", () => {
@@ -243,6 +256,8 @@ describe("resolver", () => {
       markets.silentCouncil = await createMarket("silent council", trioSet);
       markets.split = await createMarket("split", pairSet);
       markets.noReports = await createMarket("no reports", trioSet);
+      markets.loneReport = await createMarket("lone report", trioSet);
+      markets.councilAfterGrace = await createMarket("council after grace", trioSet);
     });
 
     it("rejects an empty rule", async () => {
@@ -387,6 +402,7 @@ describe("resolver", () => {
       await report(m, reporters[1], OUTCOME_NO);
       await expectError(vote(m, council[0], OUTCOME_YES), "WrongState");
 
+      await expectError(dispute(m, council[2]), "CouncilCannotDispute");
       await expectLamportChange(disputer.publicKey, -BOND, () => dispute(m, disputer));
       await expectError(dispute(m, outsider), "WrongState");
       await expectError(finalize(m), "TooEarly");
@@ -441,6 +457,7 @@ describe("resolver", () => {
 
       const disputedAt = (await resolutionOf(m)).disputedAt.toNumber();
       await advanceChainTo(connection, payer, disputedAt + COUNCIL_TIMEOUT);
+      await expectError(vote(m, council[0], OUTCOME_NO), "CouncilTimedOut");
       await finalize(m);
       await expectResolved(m, OUTCOME_YES);
 
@@ -450,18 +467,43 @@ describe("resolver", () => {
     });
   });
 
-  describe("no reports", () => {
-    it("can be escalated after the grace period and settled by the council", async () => {
-      const m = markets.noReports;
-      await advanceChainTo(connection, payer, endTs + REPORT_GRACE);
-      await run(connection, payer, [await escalateIx(programs, m)]);
-      // No proposal to fall back on, so only the council can settle it.
-      await expectError(finalize(m), "WrongState");
+  describe("no quorum by the end of the grace period", () => {
+    const escalate = async (m: TestMarket) =>
+      run(connection, payer, [await escalateIx(programs, m)]);
 
+    before(() => advanceChainTo(connection, payer, endTs + REPORT_GRACE));
+
+    it("lets the council settle an escalated market; a lone wrong reporter loses its bond", async () => {
+      const m = markets.councilAfterGrace;
+      await report(m, reporters[0], OUTCOME_YES);
+      await escalate(m);
+      await expectError(escalate(m), "WrongState");
       await vote(m, council[0], OUTCOME_NO);
       await vote(m, council[1], OUTCOME_NO);
       await finalize(m);
       await expectResolved(m, OUTCOME_NO);
+      await expectError(claimBond(m, reporters[0]), "NothingToClaim");
+    });
+
+    it("still settles when the council never rules", async () => {
+      const silent = markets.noReports;
+      const lone = markets.loneReport;
+      await report(lone, reporters[1], OUTCOME_YES);
+      await escalate(silent);
+      await escalate(lone);
+      await expectError(finalize(silent), "TooEarly");
+
+      const disputedAt = (await resolutionOf(lone)).disputedAt.toNumber();
+      await advanceChainTo(connection, payer, disputedAt + COUNCIL_TIMEOUT);
+
+      // No reports at all: NO, because YES was never shown.
+      await finalize(silent);
+      await expectResolved(silent, OUTCOME_NO);
+
+      // More YES reports than NO: YES, and the reporter gets its bond back.
+      await finalize(lone);
+      await expectResolved(lone, OUTCOME_YES);
+      await expectLamportChange(reporters[1].publicKey, BOND, () => claimBond(lone, reporters[1]));
     });
   });
 });

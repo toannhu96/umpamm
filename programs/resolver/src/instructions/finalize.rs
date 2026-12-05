@@ -34,6 +34,17 @@ struct Decision {
     disputer_refund_only: bool,
 }
 
+/// Last resort when neither reporters nor council decided: YES needs more
+/// reports than NO; anything else, including no reports at all, is NO. This
+/// matches the rule that YES must be shown and everything else is NO.
+fn fallback_outcome(reports: &[u8]) -> u8 {
+    if count(reports, OUTCOME_YES) > count(reports, OUTCOME_NO) {
+        OUTCOME_YES
+    } else {
+        OUTCOME_NO
+    }
+}
+
 /// Which outcome may be settled right now, if any.
 fn decide(resolution: &Resolution, set: &ReporterSet, now: i64) -> Result<Decision> {
     match resolution.state {
@@ -53,20 +64,22 @@ fn decide(resolution: &Resolution, set: &ReporterSet, now: i64) -> Result<Decisi
             disputer_refund_only: false,
         }),
         ResolutionState::Disputed => {
-            // Council stayed silent: a quorum proposal stands. Without a
-            // proposal there is nothing to fall back on.
-            require!(
-                resolution.proposed_outcome != OUTCOME_NONE,
-                ResolverError::WrongState
-            );
+            // The council stayed silent, so the market must still settle.
             let timeout_end = resolution
                 .disputed_at
                 .checked_add(set.council_timeout)
                 .ok_or(ResolverError::MathOverflow)?;
             require!(now >= timeout_end, ResolverError::TooEarly);
+            if resolution.proposed_outcome != OUTCOME_NONE {
+                // A quorum proposal stands; the disputer was never judged.
+                return Ok(Decision {
+                    outcome: resolution.proposed_outcome,
+                    disputer_refund_only: true,
+                });
+            }
             Ok(Decision {
-                outcome: resolution.proposed_outcome,
-                disputer_refund_only: true,
+                outcome: fallback_outcome(&resolution.reports[..set.reporters.len()]),
+                disputer_refund_only: false,
             })
         }
         ResolutionState::Open | ResolutionState::Finalized => err!(ResolverError::WrongState),
@@ -75,7 +88,11 @@ fn decide(resolution: &Resolution, set: &ReporterSet, now: i64) -> Result<Decisi
 
 /// Lamports each correct party receives: its own bond plus an equal share of
 /// the bonds lost by wrong parties. Zero when nobody was correct.
-fn payout_per_winner(resolution: &Resolution, reporters: usize, decision: &Decision) -> Result<u64> {
+fn payout_per_winner(
+    resolution: &Resolution,
+    reporters: usize,
+    decision: &Decision,
+) -> Result<u64> {
     let active = &resolution.reports[..reporters];
     let other = if decision.outcome == OUTCOME_YES {
         OUTCOME_NO

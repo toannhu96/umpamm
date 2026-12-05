@@ -20,6 +20,16 @@ pub fn handler(ctx: Context<CouncilRule>, outcome: u8) -> Result<()> {
         resolution.state == ResolutionState::Disputed,
         ResolverError::WrongState
     );
+    // After the timeout the fallback in `finalize` applies; a late vote must
+    // not be able to race it.
+    let deadline = resolution
+        .disputed_at
+        .checked_add(set.council_timeout)
+        .ok_or(ResolverError::MathOverflow)?;
+    require!(
+        Clock::get()?.unix_timestamp < deadline,
+        ResolverError::CouncilTimedOut
+    );
     let index = set
         .council
         .iter()

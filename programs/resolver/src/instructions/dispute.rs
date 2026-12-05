@@ -28,6 +28,13 @@ pub fn dispute_handler(ctx: Context<Dispute>) -> Result<()> {
         .checked_add(ctx.accounts.reporter_set.dispute_window)
         .ok_or(ResolverError::MathOverflow)?;
     require!(now < window_end, ResolverError::DisputeWindowClosed);
+    require!(
+        !ctx.accounts
+            .reporter_set
+            .council
+            .contains(&ctx.accounts.disputer.key()),
+        ResolverError::CouncilCannotDispute
+    );
 
     system_program::transfer(
         CpiContext::new(
