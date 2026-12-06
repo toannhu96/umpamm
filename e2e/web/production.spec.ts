@@ -143,6 +143,10 @@ test("a visitor trades a market on the live page from open to paid", async ({ pa
     await expect(page.locator(".pricebar__yes")).toContainText("50¢");
     await page.waitForTimeout(BEAT_MS);
     await shot(page, "01-market-open");
+    await page.locator(".officials").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(BEAT_MS);
+    await shot(page, "01b-officials");
+    await page.evaluate(() => window.scrollTo(0, 0));
   });
 
   await test.step("connect the wallet", async () => {
@@ -231,6 +235,7 @@ test("a visitor trades a market on the live page from open to paid", async ({ pa
     await expect(settle).toBeVisible({ timeout: (DEMO_WINDOWS.disputeWindow + 60) * 1000 });
     await settle.scrollIntoViewIfNeeded();
     await page.waitForTimeout(BEAT_MS);
+    await shot(page, "07b-settle-button");
     await settle.click();
     await expect(page.locator(".ticket__status")).toContainText("Market settled", { timeout: 90_000 });
     out(`tx  settle from the page      ${await lastSignature(page)}`);
@@ -250,12 +255,21 @@ test("a visitor trades a market on the live page from open to paid", async ({ pa
     await expect(claim).toBeVisible({ timeout: PAGE_REFRESH_WAIT_MS });
     await claim.click();
     await expect(page.locator(".ticket__status")).toContainText("Claimed", { timeout: 90_000 });
-    out(`tx  claim from the page       ${await lastSignature(page)}`);
+    const claimSignature = await lastSignature(page);
+    out(`tx  claim from the page       ${claimSignature}`);
     const usdcAfter = await tokenBalance(connection, MUSDC, wallet.publicKey);
     expect(usdcAfter - usdcBefore, "mUSDC paid out equals YES held").toBe(bought);
     expect(await tokenBalance(connection, yesMint, wallet.publicKey), "YES burned").toBe(0n);
     out(`ok  claimed ${Number(bought) / MUSDC_UNIT} mUSDC for 10 staked`);
     await page.waitForTimeout(BEAT_MS);
     await shot(page, "09-claimed");
+
+    // The same transaction as the public explorer shows it.
+    const explorer = await page.context().newPage();
+    await explorer.goto(`https://explorer.solana.com/tx/${claimSignature}?cluster=devnet`);
+    await expect(explorer.getByText("Success").first()).toBeVisible({ timeout: 60_000 });
+    await explorer.waitForTimeout(BEAT_MS);
+    await shot(explorer, "10-explorer");
+    await explorer.close();
   });
 });

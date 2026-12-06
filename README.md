@@ -17,7 +17,9 @@ Built for the Solana "Perps and Prediction Markets" hackathon (main track and th
 | Resolver program, 9 instructions | Built. 26 tests pass locally against the real pm-AMM and Metaplex programs. |
 | Reporter bots for ESPN, TheSportsDB, NHL | Built. 24 unit tests pass on recorded responses; all three feeds checked live. |
 | Devnet deploy and end-to-end run | Deployed. Both scenarios passed on 2026-12-05, 43 checks. See [Devnet results](#devnet-results). |
-| Web page | Live at https://umpamm.vercel.app. Buy, settle and claim were clicked through on devnet from a local copy. |
+| Web page | Live at https://umpamm.vercel.app. An automated test drives the live page from faucet to claim; it passed twice on 2026-12-06. |
+| Real games | Three NHL games on Dec 5 were reported by the bots from live feeds and settled on-chain by a bot. See [Real games](#real-games-dec-5). |
+| Demo video | Built with Remotion and an ElevenLabs voice. See [Demo video](#demo-video). |
 
 ## How a market is settled
 
@@ -109,6 +111,7 @@ source scripts/env.sh
 anchor test          # 26 program tests on surfpool (fetches pm-AMM and Metaplex from devnet)
 pnpm test:unit       # 42 bot, rule and web tests
 pnpm e2e:devnet      # two scenarios on devnet; needs a funded keys/deployer.json
+pnpm e2e:web         # drives the live page (WEB_URL to point elsewhere); about 8 minutes
 ```
 
 **Deploying needs a newer toolchain.** Devnet only accepts programs built as SBPF v3. Anchor 1.0.1 builds v0, so the deployed binary is built with `cargo-build-sbf` 4.2 or later and platform tools v1.56, and deployed with a Solana CLI 4.2 or later:
@@ -140,16 +143,49 @@ pnpm market:create nhl:2026-12-05:TB@OTT:OTT 2026-12-06T00:00:00Z 100
 - Scores on the page come from ESPN's public scoreboard. They are shown for context and never decide a market.
 - The public devnet RPC rate-limits. Set `VITE_RPC_URL` to another devnet endpoint if the board fails to load. That value ends up in the public bundle, so do not put a private key in it.
 - `market:create` makes a market that closes at the time you give, which must be the game's start, and seeds it with liquidity at 50%. Markets only settle if the three reporter bots are running after the game.
-- Checked by hand on 2026-12-05 with a throwaway wallet on devnet: faucet, buy (`5CtnDdnWFZThQL2oqgqm5A4iANQoGCS8kfjV2a4PePymTVh4E8E2Q3SLo4MLMNUpwgsiaDspbF7d6zhFXMJoButX`), settle (`4dcYo5s15EGNQJFxUWhGDDDENDrs3E415uhCF9uNiMN3YzGVQQdPKkTHGrHP99KyNZLUUEspYs3wzcEF8vcgTTnK`) and claim (`5tnifxVeLWakAwt716pYCwBdshA3pXPzBX7kYz4ceNST8aWTEMyZGRWZzBR7wawMvkaZC1xTHg1VCk2dLtvRiP3t`). Not checked: a real browser wallet extension, the "send to the council" button, Firefox and Safari, and automated accessibility or performance tools.
+- `pnpm e2e:web` tests the live page end to end (Playwright). The page finds a Wallet Standard test wallet the way it finds an installed wallet; the wallet's key stays in the test process, which checks each transaction (fee payer, known programs) before signing it. Steps, all through the page's own buttons: get test dollars from the faucet, buy YES for 10 mUSDC, wait for the market to close, two reporter bots read live feeds and report, wait out the challenge window, settle, claim. Token and SOL balances are checked on-chain after each step. The market uses a finished game so the run takes minutes.
+- Passed against https://umpamm.vercel.app on 2026-12-06, twice. Last run: bought 19.011 YES for 10 mUSDC (the page quoted 19.01), claimed 19.011 mUSDC. Claim: `GBtCs4suSfiq8vKAugRJhZEGptaQZWEsX7d2bodqsu8sMB6vD2xB3ev2JDzkawyJ79vhyR6k2399nKY21aErkFv`.
+- ESPN's CDN refuses headless browsers, so in a headless run the page shows "No score from ESPN". Scores only decorate the page; real visitors see them. `--headed` runs show them.
+- Not checked: a real browser wallet extension, the "send to the council" button, Firefox and Safari, and automated accessibility or performance tools.
 
 ### Hosting the page
 
 The page is a static site: `pnpm web:build` writes it to `web/dist`, and any static host can serve that folder. It is deployed on Vercel at https://umpamm.vercel.app, rebuilt on every push to `main`.
 
-- `vercel.json` sets the build command, the output folder and security headers for Vercel. Checked on the live page on 2026-12-05: it loads the devnet markets, serves those headers and reports no blocked requests. Connecting a wallet extension and trading on the live page have not been checked.
+- `vercel.json` sets the build command, the output folder and security headers for Vercel. Checked on the live page: it loads the devnet markets, serves those headers and reports no blocked requests, and the end-to-end test above trades on it.
 - The build adds a Content Security Policy to the page itself, so it applies on any host. It allows connections only to the devnet RPC, ESPN's scoreboard and the mUSDC faucet. If you build with `VITE_RPC_URL`, that endpoint is allowed instead of the public one.
 - `pnpm web:preview` serves the built page at http://localhost:4173. Checked there on 2026-12-05: markets, scores, fonts and quotes load with nothing blocked by the policy.
 - A visitor needs a Solana wallet extension set to devnet and a little devnet SOL for fees.
+
+## Real games (Dec 5)
+
+Four markets were created before puck drop on real NHL games with reporter set `6T9eSD2xzB6K8gbfqivPNKoJhEMUKMXDY4xPeXbsLCKL` (10-minute challenge window). After the games the three bots ran on their own; nobody picked a result.
+
+| Game (final) | Market | Reports | Settled | Settle transaction (sent by) |
+|---|---|---|---|---|
+| Ottawa 4, Tampa Bay 0 | OTT win? | ESPN YES, NHL YES | YES | `2R2NAthbya3Njpa1d9oQJXSbAkHVahZuM7dAXqWTZWrexQ84TDv5mouraeR9CKtRqKEug6VjGhfQzen2CB2CeoeT` (TheSportsDB bot) |
+| Colorado 4, NY Rangers 3 (OT) | NYR win? | ESPN NO, NHL NO | NO | `4hLwGG1G5FcexXv29T3FZ4qBwTj2MVrP4FDioHNpg3kSsV48Rwn7oicy54rmWQDZuhQDvxwVrLzrcLLypmRzsCjV` (TheSportsDB bot) |
+| Carolina 4, Toronto 3 (OT) | TOR win? | ESPN NO, NHL NO | NO | `3useJV7GVkPWYd8pfi9eytFXmYtxHoxHcAwtaEoEQ9k4GV4j6SGZuawopexGTrLfg6odBkQGz2nVT9s5ioJeYFnQ` (ESPN bot) |
+
+- TheSportsDB's free feed did not list these games, so its bot did not report. Settling needs no feed, so it still sent two of the settle transactions.
+- The bots were down for part of the night because the machine running them was stopped; they reported about 35 minutes after the games ended, when restarted at 03:08 UTC, and settled at 03:18 UTC.
+- Read back on-chain afterwards: each market finalized with the result above and pm-AMM shows the same winning side.
+- The fourth market, San Jose at Pittsburgh on Dec 6, was still open at the time of writing.
+
+## Demo video
+
+`video/` holds a Remotion project that renders the demo video (about 2 minutes 7 seconds, 1920×1080):
+
+- **Script:** `video/script.md`. It was scored by a separate reviewer model on ten criteria (hook, clarity, proof, honesty and so on) and revised until it scored 9.1 out of 10.
+- **Voice:** the builder's own cloned voice, generated with ElevenLabs (eleven_v4) in one continuous take. `pnpm video:voice` adds breathing room at sentence and scene breaks and aligns the script to Whisper word timings; captions and every animation are cued to those words.
+- **Footage:** screenshots from the passing `pnpm e2e:web --headed` run against the live page. Every number on screen comes from a real run.
+- **Music:** an instrumental bed generated with ElevenLabs music, kept well under the voice.
+- The voice and music files are not committed, because the voice is a personal voice clone.
+
+```bash
+pnpm video:studio    # preview and edit
+pnpm video:render    # writes video/out/umpamm-demo.mp4
+```
 
 ## Devnet results
 
@@ -329,6 +365,8 @@ tests/               program tests (surfpool)
 bots/test/           bot unit tests and recorded feed responses
 e2e/devnet.ts        the devnet end-to-end run
 web/                 the scoreboard page
+e2e/web/             the live-page end-to-end test (Playwright)
+video/               the demo video (Remotion)
 scripts/             build, deploy and market-creation scripts
 idl/                 pm-AMM IDL (vendored) and the resolver IDL
 ```

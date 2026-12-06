@@ -18,7 +18,9 @@
     "market:create": "tsx scripts/create-market.ts",
     "web:preview": "vite preview --config web/vite.config.ts",
     "e2e:web": "playwright test",
-    "video:voice": "tsx video/scripts/build-voice.ts"
+    "video:voice": "tsx video/scripts/build-voice.ts",
+    "video:studio": "remotion studio",
+    "video:render": "remotion render UmpammDemo video/out/umpamm-demo.mp4 --codec=h264 --crf=18 --audio-bitrate=256k"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.1",

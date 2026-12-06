@@ -1,0 +1,1351 @@
+{
+ "voiceFile": "voice/voice.mp3",
+ "durationMs": 126940,
+ "words": [
+  {
+   "text": "Last",
+   "startMs": 730,
+   "endMs": 1100
+  },
+  {
+   "text": "night,",
+   "startMs": 1100,
+   "endMs": 1800
+  },
+  {
+   "text": "Ottawa",
+   "startMs": 1800,
+   "endMs": 2400
+  },
+  {
+   "text": "beat",
+   "startMs": 2400,
+   "endMs": 2800
+  },
+  {
+   "text": "Tampa",
+   "startMs": 2800,
+   "endMs": 3300
+  },
+  {
+   "text": "Bay",
+   "startMs": 3300,
+   "endMs": 3600
+  },
+  {
+   "text": "4–0.",
+   "startMs": 3600,
+   "endMs": 5160
+  },
+  {
+   "text": "Then",
+   "startMs": 5160,
+   "endMs": 5580
+  },
+  {
+   "text": "a",
+   "startMs": 5580,
+   "endMs": 5650
+  },
+  {
+   "text": "prediction",
+   "startMs": 5650,
+   "endMs": 6360
+  },
+  {
+   "text": "market",
+   "startMs": 6360,
+   "endMs": 6780
+  },
+  {
+   "text": "on",
+   "startMs": 6780,
+   "endMs": 6920
+  },
+  {
+   "text": "Solana",
+   "startMs": 6920,
+   "endMs": 7340
+  },
+  {
+   "text": "settled",
+   "startMs": 7340,
+   "endMs": 7850
+  },
+  {
+   "text": "itself.",
+   "startMs": 7850,
+   "endMs": 9080
+  },
+  {
+   "text": "No",
+   "startMs": 9080,
+   "endMs": 9220
+  },
+  {
+   "text": "one",
+   "startMs": 9220,
+   "endMs": 9440
+  },
+  {
+   "text": "picked",
+   "startMs": 9440,
+   "endMs": 10030
+  },
+  {
+   "text": "the",
+   "startMs": 10030,
+   "endMs": 10060
+  },
+  {
+   "text": "winner.",
+   "startMs": 10060,
+   "endMs": 11800
+  },
+  {
+   "text": "On",
+   "startMs": 11800,
+   "endMs": 12060
+  },
+  {
+   "text": "pm-AMM",
+   "startMs": 12060,
+   "endMs": 12750
+  },
+  {
+   "text": "today,",
+   "startMs": 12750,
+   "endMs": 13620
+  },
+  {
+   "text": "whoever",
+   "startMs": 13620,
+   "endMs": 14260
+  },
+  {
+   "text": "creates",
+   "startMs": 14260,
+   "endMs": 14580
+  },
+  {
+   "text": "a",
+   "startMs": 14580,
+   "endMs": 14650
+  },
+  {
+   "text": "market",
+   "startMs": 14650,
+   "endMs": 15480
+  },
+  {
+   "text": "also",
+   "startMs": 15480,
+   "endMs": 15480
+  },
+  {
+   "text": "settles",
+   "startMs": 15480,
+   "endMs": 16070
+  },
+  {
+   "text": "it.",
+   "startMs": 16070,
+   "endMs": 16760
+  },
+  {
+   "text": "One",
+   "startMs": 16760,
+   "endMs": 17120
+  },
+  {
+   "text": "key,",
+   "startMs": 17120,
+   "endMs": 17710
+  },
+  {
+   "text": "no",
+   "startMs": 17710,
+   "endMs": 17820
+  },
+  {
+   "text": "delay,",
+   "startMs": 17820,
+   "endMs": 18560
+  },
+  {
+   "text": "no",
+   "startMs": 18560,
+   "endMs": 18780
+  },
+  {
+   "text": "appeal.",
+   "startMs": 18780,
+   "endMs": 20420
+  },
+  {
+   "text": "If",
+   "startMs": 20420,
+   "endMs": 20530
+  },
+  {
+   "text": "they",
+   "startMs": 20530,
+   "endMs": 20780
+  },
+  {
+   "text": "pick",
+   "startMs": 20780,
+   "endMs": 20970
+  },
+  {
+   "text": "the",
+   "startMs": 20970,
+   "endMs": 21370
+  },
+  {
+   "text": "wrong",
+   "startMs": 21370,
+   "endMs": 21420
+  },
+  {
+   "text": "winner,",
+   "startMs": 21420,
+   "endMs": 21900
+  },
+  {
+   "text": "the",
+   "startMs": 21900,
+   "endMs": 22120
+  },
+  {
+   "text": "money",
+   "startMs": 22120,
+   "endMs": 22480
+  },
+  {
+   "text": "goes",
+   "startMs": 22480,
+   "endMs": 22880
+  },
+  {
+   "text": "with",
+   "startMs": 22880,
+   "endMs": 23060
+  },
+  {
+   "text": "it.",
+   "startMs": 23060,
+   "endMs": 24440
+  },
+  {
+   "text": "So",
+   "startMs": 24440,
+   "endMs": 24870
+  },
+  {
+   "text": "I",
+   "startMs": 24870,
+   "endMs": 24980
+  },
+  {
+   "text": "built",
+   "startMs": 24980,
+   "endMs": 25520
+  },
+  {
+   "text": "Umpamm.",
+   "startMs": 25520,
+   "endMs": 27030
+  },
+  {
+   "text": "Create",
+   "startMs": 27030,
+   "endMs": 27390
+  },
+  {
+   "text": "your",
+   "startMs": 27390,
+   "endMs": 27630
+  },
+  {
+   "text": "market",
+   "startMs": 27630,
+   "endMs": 27990
+  },
+  {
+   "text": "through",
+   "startMs": 27990,
+   "endMs": 28420
+  },
+  {
+   "text": "it,",
+   "startMs": 28420,
+   "endMs": 28720
+  },
+  {
+   "text": "and",
+   "startMs": 28720,
+   "endMs": 28960
+  },
+  {
+   "text": "that",
+   "startMs": 28960,
+   "endMs": 29490
+  },
+  {
+   "text": "key",
+   "startMs": 29490,
+   "endMs": 29540
+  },
+  {
+   "text": "is",
+   "startMs": 29540,
+   "endMs": 29720
+  },
+  {
+   "text": "gone.",
+   "startMs": 29720,
+   "endMs": 30590
+  },
+  {
+   "text": "The",
+   "startMs": 30590,
+   "endMs": 30770
+  },
+  {
+   "text": "market",
+   "startMs": 30770,
+   "endMs": 31140
+  },
+  {
+   "text": "answers",
+   "startMs": 31140,
+   "endMs": 31580
+  },
+  {
+   "text": "to",
+   "startMs": 31580,
+   "endMs": 31700
+  },
+  {
+   "text": "a",
+   "startMs": 31700,
+   "endMs": 31760
+  },
+  {
+   "text": "program",
+   "startMs": 31760,
+   "endMs": 32210
+  },
+  {
+   "text": "address",
+   "startMs": 32210,
+   "endMs": 32670
+  },
+  {
+   "text": "that",
+   "startMs": 32670,
+   "endMs": 32970
+  },
+  {
+   "text": "nobody",
+   "startMs": 32970,
+   "endMs": 33620
+  },
+  {
+   "text": "holds",
+   "startMs": 33620,
+   "endMs": 33820
+  },
+  {
+   "text": "a",
+   "startMs": 33820,
+   "endMs": 33890
+  },
+  {
+   "text": "key",
+   "startMs": 33890,
+   "endMs": 34120
+  },
+  {
+   "text": "for.",
+   "startMs": 34120,
+   "endMs": 35120
+  },
+  {
+   "text": "The",
+   "startMs": 35150,
+   "endMs": 35390
+  },
+  {
+   "text": "AMM",
+   "startMs": 35390,
+   "endMs": 35660
+  },
+  {
+   "text": "itself",
+   "startMs": 35660,
+   "endMs": 36200
+  },
+  {
+   "text": "doesn't",
+   "startMs": 36200,
+   "endMs": 36830
+  },
+  {
+   "text": "change.",
+   "startMs": 36830,
+   "endMs": 39910
+  },
+  {
+   "text": "After",
+   "startMs": 39910,
+   "endMs": 40270
+  },
+  {
+   "text": "the",
+   "startMs": 40270,
+   "endMs": 40480
+  },
+  {
+   "text": "game,",
+   "startMs": 40480,
+   "endMs": 40910
+  },
+  {
+   "text": "three",
+   "startMs": 40910,
+   "endMs": 41260
+  },
+  {
+   "text": "bots",
+   "startMs": 41260,
+   "endMs": 41550
+  },
+  {
+   "text": "check",
+   "startMs": 41550,
+   "endMs": 41920
+  },
+  {
+   "text": "three",
+   "startMs": 41920,
+   "endMs": 42370
+  },
+  {
+   "text": "sports",
+   "startMs": 42370,
+   "endMs": 42710
+  },
+  {
+   "text": "feeds.",
+   "startMs": 42710,
+   "endMs": 43610
+  },
+  {
+   "text": "Each",
+   "startMs": 43610,
+   "endMs": 43900
+  },
+  {
+   "text": "one",
+   "startMs": 43900,
+   "endMs": 44120
+  },
+  {
+   "text": "posts",
+   "startMs": 44120,
+   "endMs": 44560
+  },
+  {
+   "text": "the",
+   "startMs": 44560,
+   "endMs": 44710
+  },
+  {
+   "text": "result",
+   "startMs": 44710,
+   "endMs": 45230
+  },
+  {
+   "text": "with",
+   "startMs": 45230,
+   "endMs": 45490
+  },
+  {
+   "text": "a",
+   "startMs": 45490,
+   "endMs": 45510
+  },
+  {
+   "text": "small",
+   "startMs": 45510,
+   "endMs": 46070
+  },
+  {
+   "text": "bond.",
+   "startMs": 46070,
+   "endMs": 46690
+  },
+  {
+   "text": "When",
+   "startMs": 46690,
+   "endMs": 46990
+  },
+  {
+   "text": "two",
+   "startMs": 46990,
+   "endMs": 47210
+  },
+  {
+   "text": "agree,",
+   "startMs": 47210,
+   "endMs": 47740
+  },
+  {
+   "text": "a",
+   "startMs": 47740,
+   "endMs": 47810
+  },
+  {
+   "text": "challenge",
+   "startMs": 47810,
+   "endMs": 48490
+  },
+  {
+   "text": "window",
+   "startMs": 48490,
+   "endMs": 48930
+  },
+  {
+   "text": "opens.",
+   "startMs": 48930,
+   "endMs": 50150
+  },
+  {
+   "text": "Anyone",
+   "startMs": 50150,
+   "endMs": 50610
+  },
+  {
+   "text": "can",
+   "startMs": 50610,
+   "endMs": 51100
+  },
+  {
+   "text": "dispute,",
+   "startMs": 51100,
+   "endMs": 51560
+  },
+  {
+   "text": "a",
+   "startMs": 51560,
+   "endMs": 51640
+  },
+  {
+   "text": "council",
+   "startMs": 51640,
+   "endMs": 52190
+  },
+  {
+   "text": "rules,",
+   "startMs": 52190,
+   "endMs": 52630
+  },
+  {
+   "text": "and",
+   "startMs": 52630,
+   "endMs": 52850
+  },
+  {
+   "text": "whoever",
+   "startMs": 52850,
+   "endMs": 53580
+  },
+  {
+   "text": "was",
+   "startMs": 53580,
+   "endMs": 53590
+  },
+  {
+   "text": "wrong",
+   "startMs": 53590,
+   "endMs": 53950
+  },
+  {
+   "text": "loses",
+   "startMs": 53950,
+   "endMs": 54320
+  },
+  {
+   "text": "their",
+   "startMs": 54320,
+   "endMs": 54690
+  },
+  {
+   "text": "bond.",
+   "startMs": 54690,
+   "endMs": 56330
+  },
+  {
+   "text": "Here's",
+   "startMs": 56330,
+   "endMs": 56720
+  },
+  {
+   "text": "the",
+   "startMs": 56720,
+   "endMs": 56920
+  },
+  {
+   "text": "live",
+   "startMs": 56920,
+   "endMs": 57280
+  },
+  {
+   "text": "page,",
+   "startMs": 57280,
+   "endMs": 57610
+  },
+  {
+   "text": "on",
+   "startMs": 57610,
+   "endMs": 57760
+  },
+  {
+   "text": "devnet,",
+   "startMs": 57760,
+   "endMs": 58370
+  },
+  {
+   "text": "with",
+   "startMs": 58370,
+   "endMs": 58790
+  },
+  {
+   "text": "test",
+   "startMs": 58790,
+   "endMs": 59020
+  },
+  {
+   "text": "dollars.",
+   "startMs": 59020,
+   "endMs": 60570
+  },
+  {
+   "text": "Every",
+   "startMs": 60570,
+   "endMs": 60930
+  },
+  {
+   "text": "market",
+   "startMs": 60930,
+   "endMs": 61520
+  },
+  {
+   "text": "shows",
+   "startMs": 61520,
+   "endMs": 61660
+  },
+  {
+   "text": "its",
+   "startMs": 61660,
+   "endMs": 61860
+  },
+  {
+   "text": "reporters",
+   "startMs": 61860,
+   "endMs": 62480
+  },
+  {
+   "text": "and",
+   "startMs": 62480,
+   "endMs": 62680
+  },
+  {
+   "text": "its",
+   "startMs": 62680,
+   "endMs": 63030
+  },
+  {
+   "text": "council.",
+   "startMs": 63030,
+   "endMs": 64770
+  },
+  {
+   "text": "For",
+   "startMs": 64770,
+   "endMs": 64950
+  },
+  {
+   "text": "this",
+   "startMs": 64950,
+   "endMs": 65190
+  },
+  {
+   "text": "demo,",
+   "startMs": 65190,
+   "endMs": 65640
+  },
+  {
+   "text": "I",
+   "startMs": 65640,
+   "endMs": 65720
+  },
+  {
+   "text": "use",
+   "startMs": 65720,
+   "endMs": 65870
+  },
+  {
+   "text": "a",
+   "startMs": 65870,
+   "endMs": 65940
+  },
+  {
+   "text": "game",
+   "startMs": 65940,
+   "endMs": 66270
+  },
+  {
+   "text": "that",
+   "startMs": 66270,
+   "endMs": 66530
+  },
+  {
+   "text": "already",
+   "startMs": 66530,
+   "endMs": 66980
+  },
+  {
+   "text": "ended,",
+   "startMs": 66980,
+   "endMs": 67310
+  },
+  {
+   "text": "so",
+   "startMs": 67310,
+   "endMs": 67450
+  },
+  {
+   "text": "it",
+   "startMs": 67450,
+   "endMs": 67590
+  },
+  {
+   "text": "settles",
+   "startMs": 67590,
+   "endMs": 68220
+  },
+  {
+   "text": "in",
+   "startMs": 68220,
+   "endMs": 68260
+  },
+  {
+   "text": "minutes.",
+   "startMs": 68260,
+   "endMs": 69210
+  },
+  {
+   "text": "I",
+   "startMs": 69240,
+   "endMs": 69270
+  },
+  {
+   "text": "connect",
+   "startMs": 69270,
+   "endMs": 69730
+  },
+  {
+   "text": "a",
+   "startMs": 69730,
+   "endMs": 69790
+  },
+  {
+   "text": "test",
+   "startMs": 69790,
+   "endMs": 70160
+  },
+  {
+   "text": "wallet",
+   "startMs": 70160,
+   "endMs": 70450
+  },
+  {
+   "text": "and",
+   "startMs": 70450,
+   "endMs": 70650
+  },
+  {
+   "text": "buy",
+   "startMs": 70650,
+   "endMs": 70850
+  },
+  {
+   "text": "the",
+   "startMs": 70850,
+   "endMs": 71090
+  },
+  {
+   "text": "Sharks",
+   "startMs": 71090,
+   "endMs": 71450
+  },
+  {
+   "text": "for",
+   "startMs": 71450,
+   "endMs": 71670
+  },
+  {
+   "text": "10",
+   "startMs": 71670,
+   "endMs": 72050
+  },
+  {
+   "text": "dollars.",
+   "startMs": 72050,
+   "endMs": 74110
+  },
+  {
+   "text": "Two",
+   "startMs": 74110,
+   "endMs": 74350
+  },
+  {
+   "text": "bots",
+   "startMs": 74350,
+   "endMs": 74650
+  },
+  {
+   "text": "report.",
+   "startMs": 74650,
+   "endMs": 76330
+  },
+  {
+   "text": "The",
+   "startMs": 76330,
+   "endMs": 76510
+  },
+  {
+   "text": "window",
+   "startMs": 76510,
+   "endMs": 76880
+  },
+  {
+   "text": "runs",
+   "startMs": 76880,
+   "endMs": 77280
+  },
+  {
+   "text": "out.",
+   "startMs": 77280,
+   "endMs": 78370
+  },
+  {
+   "text": "Anyone",
+   "startMs": 78370,
+   "endMs": 78890
+  },
+  {
+   "text": "can",
+   "startMs": 78890,
+   "endMs": 79320
+  },
+  {
+   "text": "press",
+   "startMs": 79320,
+   "endMs": 79580
+  },
+  {
+   "text": "settle.",
+   "startMs": 79580,
+   "endMs": 80930
+  },
+  {
+   "text": "I",
+   "startMs": 80930,
+   "endMs": 81010
+  },
+  {
+   "text": "do,",
+   "startMs": 81010,
+   "endMs": 81330
+  },
+  {
+   "text": "and",
+   "startMs": 81330,
+   "endMs": 81580
+  },
+  {
+   "text": "claim",
+   "startMs": 81580,
+   "endMs": 81980
+  },
+  {
+   "text": "19",
+   "startMs": 81980,
+   "endMs": 82550
+  },
+  {
+   "text": "dollars.",
+   "startMs": 82550,
+   "endMs": 85630
+  },
+  {
+   "text": "On",
+   "startMs": 85630,
+   "endMs": 85770
+  },
+  {
+   "text": "three",
+   "startMs": 85770,
+   "endMs": 86130
+  },
+  {
+   "text": "real",
+   "startMs": 86130,
+   "endMs": 86580
+  },
+  {
+   "text": "games,",
+   "startMs": 86580,
+   "endMs": 86940
+  },
+  {
+   "text": "a",
+   "startMs": 86940,
+   "endMs": 87030
+  },
+  {
+   "text": "bot",
+   "startMs": 87030,
+   "endMs": 87270
+  },
+  {
+   "text": "pressed",
+   "startMs": 87270,
+   "endMs": 87820
+  },
+  {
+   "text": "it",
+   "startMs": 87820,
+   "endMs": 88090
+  },
+  {
+   "text": "instead.",
+   "startMs": 88090,
+   "endMs": 89450
+  },
+  {
+   "text": "Two",
+   "startMs": 89450,
+   "endMs": 89670
+  },
+  {
+   "text": "feeds",
+   "startMs": 89670,
+   "endMs": 90040
+  },
+  {
+   "text": "agreed",
+   "startMs": 90040,
+   "endMs": 90480
+  },
+  {
+   "text": "on",
+   "startMs": 90480,
+   "endMs": 90620
+  },
+  {
+   "text": "each",
+   "startMs": 90620,
+   "endMs": 90910
+  },
+  {
+   "text": "one.",
+   "startMs": 90910,
+   "endMs": 91950
+  },
+  {
+   "text": "The",
+   "startMs": 91950,
+   "endMs": 92110
+  },
+  {
+   "text": "third",
+   "startMs": 92110,
+   "endMs": 92370
+  },
+  {
+   "text": "didn't",
+   "startMs": 92370,
+   "endMs": 92890
+  },
+  {
+   "text": "list",
+   "startMs": 92890,
+   "endMs": 92900
+  },
+  {
+   "text": "the",
+   "startMs": 92900,
+   "endMs": 93050
+  },
+  {
+   "text": "games,",
+   "startMs": 93050,
+   "endMs": 93450
+  },
+  {
+   "text": "so",
+   "startMs": 93450,
+   "endMs": 93640
+  },
+  {
+   "text": "its",
+   "startMs": 93640,
+   "endMs": 93860
+  },
+  {
+   "text": "bot",
+   "startMs": 93860,
+   "endMs": 94110
+  },
+  {
+   "text": "didn't",
+   "startMs": 94110,
+   "endMs": 94590
+  },
+  {
+   "text": "report.",
+   "startMs": 94590,
+   "endMs": 96390
+  },
+  {
+   "text": "I",
+   "startMs": 96420,
+   "endMs": 96470
+  },
+  {
+   "text": "also",
+   "startMs": 96470,
+   "endMs": 96820
+  },
+  {
+   "text": "tested",
+   "startMs": 96820,
+   "endMs": 97350
+  },
+  {
+   "text": "the",
+   "startMs": 97350,
+   "endMs": 97610
+  },
+  {
+   "text": "bad",
+   "startMs": 97610,
+   "endMs": 97870
+  },
+  {
+   "text": "case",
+   "startMs": 97870,
+   "endMs": 98270
+  },
+  {
+   "text": "on",
+   "startMs": 98270,
+   "endMs": 98380
+  },
+  {
+   "text": "devnet.",
+   "startMs": 98380,
+   "endMs": 99250
+  },
+  {
+   "text": "Two",
+   "startMs": 99250,
+   "endMs": 99460
+  },
+  {
+   "text": "wrong",
+   "startMs": 99460,
+   "endMs": 99810
+  },
+  {
+   "text": "reports,",
+   "startMs": 99810,
+   "endMs": 100450
+  },
+  {
+   "text": "one",
+   "startMs": 100450,
+   "endMs": 100680
+  },
+  {
+   "text": "challenge.",
+   "startMs": 100680,
+   "endMs": 102170
+  },
+  {
+   "text": "The",
+   "startMs": 102170,
+   "endMs": 102340
+  },
+  {
+   "text": "council",
+   "startMs": 102340,
+   "endMs": 102740
+  },
+  {
+   "text": "overturned",
+   "startMs": 102740,
+   "endMs": 103300
+  },
+  {
+   "text": "them,",
+   "startMs": 103300,
+   "endMs": 103600
+  },
+  {
+   "text": "and",
+   "startMs": 103600,
+   "endMs": 103790
+  },
+  {
+   "text": "the",
+   "startMs": 103790,
+   "endMs": 103820
+  },
+  {
+   "text": "challenger",
+   "startMs": 103820,
+   "endMs": 104290
+  },
+  {
+   "text": "took",
+   "startMs": 104290,
+   "endMs": 104630
+  },
+  {
+   "text": "their",
+   "startMs": 104630,
+   "endMs": 104950
+  },
+  {
+   "text": "bonds.",
+   "startMs": 104950,
+   "endMs": 106690
+  },
+  {
+   "text": "Today,",
+   "startMs": 106690,
+   "endMs": 107150
+  },
+  {
+   "text": "you",
+   "startMs": 107150,
+   "endMs": 107640
+  },
+  {
+   "text": "still",
+   "startMs": 107640,
+   "endMs": 107680
+  },
+  {
+   "text": "trust",
+   "startMs": 107680,
+   "endMs": 108010
+  },
+  {
+   "text": "named",
+   "startMs": 108010,
+   "endMs": 108330
+  },
+  {
+   "text": "reporters,",
+   "startMs": 108330,
+   "endMs": 109150
+  },
+  {
+   "text": "a",
+   "startMs": 109150,
+   "endMs": 109180
+  },
+  {
+   "text": "council,",
+   "startMs": 109180,
+   "endMs": 109880
+  },
+  {
+   "text": "and",
+   "startMs": 109880,
+   "endMs": 110290
+  },
+  {
+   "text": "an",
+   "startMs": 110290,
+   "endMs": 110370
+  },
+  {
+   "text": "upgrade",
+   "startMs": 110370,
+   "endMs": 110840
+  },
+  {
+   "text": "key.",
+   "startMs": 110840,
+   "endMs": 111590
+  },
+  {
+   "text": "Open",
+   "startMs": 111590,
+   "endMs": 111950
+  },
+  {
+   "text": "reporters",
+   "startMs": 111950,
+   "endMs": 112620
+  },
+  {
+   "text": "and",
+   "startMs": 112620,
+   "endMs": 112860
+  },
+  {
+   "text": "an",
+   "startMs": 112860,
+   "endMs": 113020
+  },
+  {
+   "text": "audit",
+   "startMs": 113020,
+   "endMs": 113410
+  },
+  {
+   "text": "come",
+   "startMs": 113410,
+   "endMs": 113730
+  },
+  {
+   "text": "next.",
+   "startMs": 113730,
+   "endMs": 115070
+  },
+  {
+   "text": "Umpamm.",
+   "startMs": 115070,
+   "endMs": 116670
+  },
+  {
+   "text": "The",
+   "startMs": 116670,
+   "endMs": 116880
+  },
+  {
+   "text": "final",
+   "startMs": 116880,
+   "endMs": 117230
+  },
+  {
+   "text": "score",
+   "startMs": 117230,
+   "endMs": 117630
+  },
+  {
+   "text": "settles",
+   "startMs": 117630,
+   "endMs": 118070
+  },
+  {
+   "text": "it,",
+   "startMs": 118070,
+   "endMs": 118370
+  },
+  {
+   "text": "not",
+   "startMs": 118370,
+   "endMs": 118570
+  },
+  {
+   "text": "the",
+   "startMs": 118570,
+   "endMs": 118770
+  },
+  {
+   "text": "market's",
+   "startMs": 118770,
+   "endMs": 119310
+  },
+  {
+   "text": "creator.",
+   "startMs": 119310,
+   "endMs": 120640
+  },
+  {
+   "text": "Try",
+   "startMs": 120640,
+   "endMs": 120800
+  },
+  {
+   "text": "it",
+   "startMs": 120800,
+   "endMs": 120910
+  },
+  {
+   "text": "yourself.",
+   "startMs": 120910,
+   "endMs": 121540
+  }
+ ],
+ "scenes": [
+  {
+   "id": "cold",
+   "firstWord": 0,
+   "startMs": 0,
+   "endMs": 11350
+  },
+  {
+   "id": "problem",
+   "firstWord": 20,
+   "startMs": 11350,
+   "endMs": 23990
+  },
+  {
+   "id": "reveal",
+   "firstWord": 47,
+   "startMs": 23990,
+   "endMs": 39460
+  },
+  {
+   "id": "how",
+   "firstWord": 79,
+   "startMs": 39460,
+   "endMs": 55880
+  },
+  {
+   "id": "demo",
+   "firstWord": 117,
+   "startMs": 55880,
+   "endMs": 85180
+  },
+  {
+   "id": "real",
+   "firstWord": 178,
+   "startMs": 85180,
+   "endMs": 95970
+  },
+  {
+   "id": "bad",
+   "firstWord": 204,
+   "startMs": 95970,
+   "endMs": 106240
+  },
+  {
+   "id": "close",
+   "firstWord": 227,
+   "startMs": 106240,
+   "endMs": 126940
+  }
+ ]
+}
