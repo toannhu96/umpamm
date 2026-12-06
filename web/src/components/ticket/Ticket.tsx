@@ -68,7 +68,8 @@ export function Ticket({ fixture, stage, now, balances, onChanged }: TicketProps
 
   const onBuy = (): void => {
     if (!publicKey || stake === null || !quote) return;
-    run("Waiting for your wallet…", `Bought ${formatTokens(quote.output)} ${side.toUpperCase()} tickets.`, () =>
+    // The amount received can differ slightly from the quote; the holdings line shows it.
+    run("Waiting for your wallet…", `Bought ${side.toUpperCase()} for ${formatTokens(stake)} ${COLLATERAL_SYMBOL}.`, () =>
       buyOutcome(fixture, publicKey, side, stake, quote.output, send),
     );
   };

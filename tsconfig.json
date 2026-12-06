@@ -21,6 +21,7 @@
     "bots",
     "tests",
     "e2e",
-    "scripts"
+    "scripts",
+    "playwright.config.ts"
   ]
 }
