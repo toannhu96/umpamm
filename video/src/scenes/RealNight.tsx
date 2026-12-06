@@ -29,7 +29,7 @@ const GAMES: Game[] = [
 ];
 
 const COLUMNS = ["Game", "Market", "ESPN", "NHL", "TheSportsDB", "Result", "Settled by"];
-const WIDTHS = [380, 220, 150, 150, 260, 170, 330];
+const WIDTHS = [380, 210, 130, 130, 270, 160, 420];
 
 function Cell({ width, at, children, align = "left" }: { width: number; at: number; children: React.ReactNode; align?: "left" | "center" }) {
   const frame = useCurrentFrame();
@@ -43,7 +43,8 @@ const check = <span style={{ display: "inline-grid", placeItems: "center", width
 
 export function RealNight() {
   const rowAt = (index: number) => 0.3 + index * 0.35;
-  const feedsAt = cue(SCENE, "agreed");
+  // Feeds tick in first, then each result and who settled it.
+  const feedsAt = 1.4;
   const thirdAt = cue(SCENE, "third");
   const settledAt = cue(SCENE, "pressed");
   return (
@@ -72,14 +73,14 @@ export function RealNight() {
             <Cell width={WIDTHS[2]} at={feedsAt + index * 0.1} align="center">{check}</Cell>
             <Cell width={WIDTHS[3]} at={feedsAt + 0.15 + index * 0.1} align="center">{check}</Cell>
             <Cell width={WIDTHS[4]} at={thirdAt + index * 0.12} align="center">
-              <span style={{ padding: "6px 12px", background: color.flag, color: color.flagInk, fontFamily: font.text, fontWeight: 600, fontSize: 20, letterSpacing: "0.08em" }}>NO REPORT</span>
+              <span style={{ padding: "6px 12px", background: color.flag, color: color.flagInk, fontFamily: font.text, fontWeight: 600, fontSize: 26, letterSpacing: "0.08em" }}>NO REPORT</span>
             </Cell>
-            <Cell width={WIDTHS[5]} at={rowAt(index) + 0.2} align="center">
+            <Cell width={WIDTHS[5]} at={settledAt + index * 0.15} align="center">
               <span style={{ fontFamily: font.display, fontWeight: 700, fontSize: 56, color: game.result === "YES" ? "#7fd39c" : "#f08f77" }}>{game.result}</span>
             </Cell>
             <Cell width={WIDTHS[6]} at={settledAt + index * 0.15}>
-              <div style={{ fontFamily: font.text, fontSize: 24, fontWeight: 600 }}>{game.finalizedBy}</div>
-              <div style={{ fontFamily: font.mono, fontSize: 19, color: color.boardSoft }}>{game.signature}</div>
+              <div style={{ fontFamily: font.text, fontSize: 30, fontWeight: 600 }}>{game.finalizedBy}</div>
+              <div style={{ fontFamily: font.mono, fontSize: 24, color: color.boardSoft }}>{game.signature}</div>
             </Cell>
           </div>
         ))}

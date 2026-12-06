@@ -7,10 +7,10 @@ import { ClickRing } from "../components/ClickRing";
 import { Label } from "../components/Label";
 import { enter, progress, seconds } from "../components/motion";
 import { color, font, smooth, snappy } from "../theme";
-import { cue } from "../timeline";
+import { cue, sceneOf } from "../timeline";
 
 const SCENE = "demo";
-const FRAME_WIDTH = 1500;
+const FRAME_WIDTH = 1320;
 const CONTENT_WIDTH = FRAME_WIDTH;
 /** Screenshots are 1440×900 CSS pixels captured at 2×. */
 const CONTENT_HEIGHT = Math.round((FRAME_WIDTH * 900) / 1440);
@@ -45,9 +45,9 @@ function takes(): Take[] {
   const windowAt = cue(SCENE, "window");
   const anyone = cue(SCENE, "Anyone") - 0.2;
   const claim = cue(SCENE, "claim");
-  const end = 29.3;
+  const end = (sceneOf(SCENE).endMs - sceneOf(SCENE).startMs) / 1000 - 0.2;
   return [
-    { image: "01-market-open", from: 0, to: every, url: PAGE_URL, shots: [{ at: 0, x: 0.5, y: 0.5, zoom: 1 }, { at: every, x: 0.53, y: 0.56, zoom: 1.12 }] },
+    { image: "01-market-open", from: 0, to: every, url: PAGE_URL, shots: [{ at: 0, x: 0.5, y: 0.5, zoom: 1 }, { at: every, x: 0.5, y: 0.54, zoom: 1.06 }] },
     {
       image: "01b-officials",
       from: every,
@@ -70,11 +70,11 @@ function takes(): Take[] {
       // Runs on under the time-skip card so no blank frame shows.
       to: twoBots + 0.45,
       url: PAGE_URL,
-      shots: [{ at: buy - 0.1, x: 0.7, y: 0.52, zoom: 1.8 }, { at: buy + 1.2, x: 0.7, y: 0.52, zoom: 1.85 }, { at: buy + 1.9, x: 0.7, y: 0.63, zoom: 2.5 }],
+      shots: [{ at: buy - 0.1, x: 0.7, y: 0.52, zoom: 1.8 }, { at: buy + 1.2, x: 0.7, y: 0.52, zoom: 1.85 }, { at: buy + 1.9, x: 0.71, y: 0.63, zoom: 2.1 }],
       clicks: [{ x: 0.706, y: 0.497, at: buy + 0.9 }],
     },
-    { image: "07-challenge-window", from: twoBots + 0.45, to: windowAt - 0.1, url: PAGE_URL, shots: [{ at: twoBots + 0.45, x: 0.67, y: 0.6, zoom: 2.0 }, { at: windowAt, x: 0.67, y: 0.64, zoom: 2.25 }] },
-    { image: "07-challenge-window", from: windowAt - 0.1, to: anyone, url: PAGE_URL, shots: [{ at: windowAt - 0.1, x: 0.74, y: 0.14, zoom: 2.0 }, { at: anyone, x: 0.76, y: 0.13, zoom: 2.2 }] },
+    { image: "07-challenge-window", from: twoBots + 0.45, to: windowAt - 0.1, url: PAGE_URL, shots: [{ at: twoBots + 0.45, x: 0.72, y: 0.6, zoom: 2.0 }, { at: windowAt, x: 0.72, y: 0.64, zoom: 2.05 }] },
+    { image: "07-challenge-window", from: windowAt - 0.1, to: anyone, url: PAGE_URL, shots: [{ at: windowAt - 0.1, x: 0.735, y: 0.15, zoom: 1.9 }, { at: anyone, x: 0.74, y: 0.14, zoom: 1.95 }] },
     {
       image: "07b-settle-button",
       from: anyone,
@@ -91,8 +91,8 @@ function takes(): Take[] {
       shots: [{ at: claim - 0.6, x: 0.7, y: 0.52, zoom: 1.5 }, { at: claim + 0.75, x: 0.7, y: 0.85, zoom: 1.8 }],
       clicks: [{ x: 0.707, y: 0.958, at: claim + 0.35 }],
     },
-    { image: "09-claimed", from: claim + 0.75, to: end - 2.0, url: PAGE_URL, shots: [{ at: claim + 0.75, x: 0.66, y: 0.88, zoom: 2.0 }, { at: end - 2.0, x: 0.64, y: 0.9, zoom: 2.3 }] },
-    { image: "10-explorer", from: end - 2.0, to: end + 0.5, url: EXPLORER_URL, shots: [{ at: end - 2.0, x: 0.48, y: 0.36, zoom: 1.35 }, { at: end, x: 0.46, y: 0.36, zoom: 1.5 }] },
+    { image: "09-claimed", from: claim + 0.75, to: end - 2.6, url: PAGE_URL, shots: [{ at: claim + 0.75, x: 0.7, y: 0.86, zoom: 2.0 }, { at: end - 2.6, x: 0.7, y: 0.88, zoom: 2.1 }] },
+    { image: "10-explorer", from: end - 2.6, to: end + 0.5, url: EXPLORER_URL, shots: [{ at: end - 2.6, x: 0.48, y: 0.36, zoom: 1.35 }, { at: end, x: 0.46, y: 0.36, zoom: 1.5 }] },
   ];
 }
 
@@ -146,7 +146,7 @@ function Callout({ at, until, children, top }: { at: number; until: number; chil
   const frame = useCurrentFrame();
   const show = enter(frame, at, smooth) * (1 - progress(frame, until, until + 0.3));
   return (
-    <div style={{ position: "absolute", left: 245, top, opacity: show, transform: `translateX(${(1 - show) * -30}px)` }}>{children}</div>
+    <div style={{ position: "absolute", left: 330, top, opacity: show, transform: `translateX(${(1 - show) * -30}px)` }}>{children}</div>
   );
 }
 
@@ -161,10 +161,10 @@ export function DemoScene() {
   const claim = cue(SCENE, "claim");
   const forDemo = cue(SCENE, "For") - 0.3;
   const connect = cue(SCENE, "connect");
-  const explorerAt = 29.3 - 2.0;
+  const explorerAt = (sceneOf(SCENE).endMs - sceneOf(SCENE).startMs) / 1000 - 0.2 - 2.6;
   return (
     <Backdrop tone="paper">
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 28 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 22 }}>
         <div style={{ opacity: frameIn, transform: `translateY(${(1 - frameIn) * 80}px) scale(${0.95 + frameIn * 0.05})` }}>
           <BrowserFrame url={frame >= seconds(explorerAt) ? EXPLORER_URL : PAGE_URL} width={FRAME_WIDTH} height={CONTENT_HEIGHT + 52}>
             {list.map((take) => (
@@ -176,20 +176,20 @@ export function DemoScene() {
           </BrowserFrame>
         </div>
       </AbsoluteFill>
-      <Callout at={0.4} until={cue(SCENE, "Every") - 0.5} top={100}>
+      <Callout at={0.4} until={cue(SCENE, "Every") - 0.5} top={92}>
         <Label at={0.4} tone="ink" size={26}>Live page · Solana devnet · test dollars</Label>
       </Callout>
-      <Callout at={forDemo + 0.3} until={connect - 0.3} top={100}>
+      <Callout at={forDemo + 0.3} until={connect - 0.3} top={92}>
         <Label at={forDemo + 0.3} tone="flag" size={26}>Finished game · demo only · real markets close at puck drop</Label>
       </Callout>
-      <Callout at={buy + 1.9} until={twoBots - 0.1} top={100}>
+      <Callout at={buy + 1.9} until={twoBots - 0.1} top={92}>
         <Label at={buy + 1.9} tone="yes" size={26}>Paid 10 mUSDC · received 19.01 YES · page quoted 19.01</Label>
       </Callout>
       <WindowClock from={windowAt - 0.1} to={anyone - 0.2} />
-      <Callout at={claim + 0.9} until={explorerAt - 0.1} top={100}>
+      <Callout at={claim + 0.9} until={explorerAt - 0.1} top={92}>
         <Label at={claim + 0.9} tone="yes" size={26}>Claimed 19.01 mUSDC for 10 staked</Label>
       </Callout>
-      <Callout at={explorerAt + 0.2} until={30} top={100}>
+      <Callout at={explorerAt + 0.2} until={30} top={92}>
         <Label at={explorerAt + 0.2} tone="ink" size={26}>The claim on Solana Explorer · success</Label>
       </Callout>
     </Backdrop>

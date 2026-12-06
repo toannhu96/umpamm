@@ -1,6 +1,6 @@
 {
  "voiceFile": "voice/voice.mp3",
- "durationMs": 126940,
+ "durationMs": 127640,
  "words": [
   {
    "text": "Last",
@@ -890,412 +890,412 @@
   {
    "text": "dollars.",
    "startMs": 82550,
-   "endMs": 85630
+   "endMs": 86330
   },
   {
    "text": "On",
-   "startMs": 85630,
-   "endMs": 85770
+   "startMs": 86330,
+   "endMs": 86470
   },
   {
    "text": "three",
-   "startMs": 85770,
-   "endMs": 86130
+   "startMs": 86470,
+   "endMs": 86830
   },
   {
    "text": "real",
-   "startMs": 86130,
-   "endMs": 86580
+   "startMs": 86830,
+   "endMs": 87280
   },
   {
    "text": "games,",
-   "startMs": 86580,
-   "endMs": 86940
+   "startMs": 87280,
+   "endMs": 87640
   },
   {
    "text": "a",
-   "startMs": 86940,
-   "endMs": 87030
+   "startMs": 87640,
+   "endMs": 87730
   },
   {
    "text": "bot",
-   "startMs": 87030,
-   "endMs": 87270
+   "startMs": 87730,
+   "endMs": 87970
   },
   {
    "text": "pressed",
-   "startMs": 87270,
-   "endMs": 87820
+   "startMs": 87970,
+   "endMs": 88520
   },
   {
    "text": "it",
-   "startMs": 87820,
-   "endMs": 88090
+   "startMs": 88520,
+   "endMs": 88790
   },
   {
    "text": "instead.",
-   "startMs": 88090,
-   "endMs": 89450
+   "startMs": 88790,
+   "endMs": 90150
   },
   {
    "text": "Two",
-   "startMs": 89450,
-   "endMs": 89670
+   "startMs": 90150,
+   "endMs": 90370
   },
   {
    "text": "feeds",
-   "startMs": 89670,
-   "endMs": 90040
+   "startMs": 90370,
+   "endMs": 90740
   },
   {
    "text": "agreed",
-   "startMs": 90040,
-   "endMs": 90480
+   "startMs": 90740,
+   "endMs": 91180
   },
   {
    "text": "on",
-   "startMs": 90480,
-   "endMs": 90620
+   "startMs": 91180,
+   "endMs": 91320
   },
   {
    "text": "each",
-   "startMs": 90620,
-   "endMs": 90910
+   "startMs": 91320,
+   "endMs": 91610
   },
   {
    "text": "one.",
-   "startMs": 90910,
-   "endMs": 91950
+   "startMs": 91610,
+   "endMs": 92650
   },
   {
    "text": "The",
-   "startMs": 91950,
-   "endMs": 92110
+   "startMs": 92650,
+   "endMs": 92810
   },
   {
    "text": "third",
-   "startMs": 92110,
-   "endMs": 92370
+   "startMs": 92810,
+   "endMs": 93070
   },
   {
    "text": "didn't",
-   "startMs": 92370,
-   "endMs": 92890
+   "startMs": 93070,
+   "endMs": 93590
   },
   {
    "text": "list",
-   "startMs": 92890,
-   "endMs": 92900
+   "startMs": 93590,
+   "endMs": 93600
   },
   {
    "text": "the",
-   "startMs": 92900,
-   "endMs": 93050
+   "startMs": 93600,
+   "endMs": 93750
   },
   {
    "text": "games,",
-   "startMs": 93050,
-   "endMs": 93450
+   "startMs": 93750,
+   "endMs": 94150
   },
   {
    "text": "so",
-   "startMs": 93450,
-   "endMs": 93640
+   "startMs": 94150,
+   "endMs": 94340
   },
   {
    "text": "its",
-   "startMs": 93640,
-   "endMs": 93860
+   "startMs": 94340,
+   "endMs": 94560
   },
   {
    "text": "bot",
-   "startMs": 93860,
-   "endMs": 94110
+   "startMs": 94560,
+   "endMs": 94810
   },
   {
    "text": "didn't",
-   "startMs": 94110,
-   "endMs": 94590
+   "startMs": 94810,
+   "endMs": 95290
   },
   {
    "text": "report.",
-   "startMs": 94590,
-   "endMs": 96390
+   "startMs": 95290,
+   "endMs": 97090
   },
   {
    "text": "I",
-   "startMs": 96420,
-   "endMs": 96470
+   "startMs": 97120,
+   "endMs": 97170
   },
   {
    "text": "also",
-   "startMs": 96470,
-   "endMs": 96820
+   "startMs": 97170,
+   "endMs": 97520
   },
   {
    "text": "tested",
-   "startMs": 96820,
-   "endMs": 97350
+   "startMs": 97520,
+   "endMs": 98050
   },
   {
    "text": "the",
-   "startMs": 97350,
-   "endMs": 97610
+   "startMs": 98050,
+   "endMs": 98310
   },
   {
    "text": "bad",
-   "startMs": 97610,
-   "endMs": 97870
+   "startMs": 98310,
+   "endMs": 98570
   },
   {
    "text": "case",
-   "startMs": 97870,
-   "endMs": 98270
+   "startMs": 98570,
+   "endMs": 98970
   },
   {
    "text": "on",
-   "startMs": 98270,
-   "endMs": 98380
+   "startMs": 98970,
+   "endMs": 99080
   },
   {
    "text": "devnet.",
-   "startMs": 98380,
-   "endMs": 99250
+   "startMs": 99080,
+   "endMs": 99950
   },
   {
    "text": "Two",
-   "startMs": 99250,
-   "endMs": 99460
+   "startMs": 99950,
+   "endMs": 100160
   },
   {
    "text": "wrong",
-   "startMs": 99460,
-   "endMs": 99810
+   "startMs": 100160,
+   "endMs": 100510
   },
   {
    "text": "reports,",
-   "startMs": 99810,
-   "endMs": 100450
+   "startMs": 100510,
+   "endMs": 101150
   },
   {
    "text": "one",
-   "startMs": 100450,
-   "endMs": 100680
+   "startMs": 101150,
+   "endMs": 101380
   },
   {
    "text": "challenge.",
-   "startMs": 100680,
-   "endMs": 102170
+   "startMs": 101380,
+   "endMs": 102870
   },
   {
    "text": "The",
-   "startMs": 102170,
-   "endMs": 102340
+   "startMs": 102870,
+   "endMs": 103040
   },
   {
    "text": "council",
-   "startMs": 102340,
-   "endMs": 102740
+   "startMs": 103040,
+   "endMs": 103440
   },
   {
    "text": "overturned",
-   "startMs": 102740,
-   "endMs": 103300
+   "startMs": 103440,
+   "endMs": 104000
   },
   {
    "text": "them,",
-   "startMs": 103300,
-   "endMs": 103600
+   "startMs": 104000,
+   "endMs": 104300
   },
   {
    "text": "and",
-   "startMs": 103600,
-   "endMs": 103790
+   "startMs": 104300,
+   "endMs": 104490
   },
   {
    "text": "the",
-   "startMs": 103790,
-   "endMs": 103820
+   "startMs": 104490,
+   "endMs": 104520
   },
   {
    "text": "challenger",
-   "startMs": 103820,
-   "endMs": 104290
+   "startMs": 104520,
+   "endMs": 104990
   },
   {
    "text": "took",
-   "startMs": 104290,
-   "endMs": 104630
+   "startMs": 104990,
+   "endMs": 105330
   },
   {
    "text": "their",
-   "startMs": 104630,
-   "endMs": 104950
+   "startMs": 105330,
+   "endMs": 105650
   },
   {
    "text": "bonds.",
-   "startMs": 104950,
-   "endMs": 106690
+   "startMs": 105650,
+   "endMs": 107390
   },
   {
    "text": "Today,",
-   "startMs": 106690,
-   "endMs": 107150
+   "startMs": 107390,
+   "endMs": 107850
   },
   {
    "text": "you",
-   "startMs": 107150,
-   "endMs": 107640
+   "startMs": 107850,
+   "endMs": 108340
   },
   {
    "text": "still",
-   "startMs": 107640,
-   "endMs": 107680
+   "startMs": 108340,
+   "endMs": 108380
   },
   {
    "text": "trust",
-   "startMs": 107680,
-   "endMs": 108010
+   "startMs": 108380,
+   "endMs": 108710
   },
   {
    "text": "named",
-   "startMs": 108010,
-   "endMs": 108330
+   "startMs": 108710,
+   "endMs": 109030
   },
   {
    "text": "reporters,",
-   "startMs": 108330,
-   "endMs": 109150
+   "startMs": 109030,
+   "endMs": 109850
   },
   {
    "text": "a",
-   "startMs": 109150,
-   "endMs": 109180
-  },
-  {
-   "text": "council,",
-   "startMs": 109180,
+   "startMs": 109850,
    "endMs": 109880
   },
   {
-   "text": "and",
+   "text": "council,",
    "startMs": 109880,
-   "endMs": 110290
+   "endMs": 110580
+  },
+  {
+   "text": "and",
+   "startMs": 110580,
+   "endMs": 110990
   },
   {
    "text": "an",
-   "startMs": 110290,
-   "endMs": 110370
+   "startMs": 110990,
+   "endMs": 111070
   },
   {
    "text": "upgrade",
-   "startMs": 110370,
-   "endMs": 110840
+   "startMs": 111070,
+   "endMs": 111540
   },
   {
    "text": "key.",
-   "startMs": 110840,
-   "endMs": 111590
+   "startMs": 111540,
+   "endMs": 112290
   },
   {
    "text": "Open",
-   "startMs": 111590,
-   "endMs": 111950
+   "startMs": 112290,
+   "endMs": 112650
   },
   {
    "text": "reporters",
-   "startMs": 111950,
-   "endMs": 112620
+   "startMs": 112650,
+   "endMs": 113320
   },
   {
    "text": "and",
-   "startMs": 112620,
-   "endMs": 112860
+   "startMs": 113320,
+   "endMs": 113560
   },
   {
    "text": "an",
-   "startMs": 112860,
-   "endMs": 113020
+   "startMs": 113560,
+   "endMs": 113720
   },
   {
    "text": "audit",
-   "startMs": 113020,
-   "endMs": 113410
+   "startMs": 113720,
+   "endMs": 114110
   },
   {
    "text": "come",
-   "startMs": 113410,
-   "endMs": 113730
+   "startMs": 114110,
+   "endMs": 114430
   },
   {
    "text": "next.",
-   "startMs": 113730,
-   "endMs": 115070
+   "startMs": 114430,
+   "endMs": 115770
   },
   {
    "text": "Umpamm.",
-   "startMs": 115070,
-   "endMs": 116670
+   "startMs": 115770,
+   "endMs": 117370
   },
   {
    "text": "The",
-   "startMs": 116670,
-   "endMs": 116880
+   "startMs": 117370,
+   "endMs": 117580
   },
   {
    "text": "final",
-   "startMs": 116880,
-   "endMs": 117230
+   "startMs": 117580,
+   "endMs": 117930
   },
   {
    "text": "score",
-   "startMs": 117230,
-   "endMs": 117630
+   "startMs": 117930,
+   "endMs": 118330
   },
   {
    "text": "settles",
-   "startMs": 117630,
-   "endMs": 118070
-  },
-  {
-   "text": "it,",
-   "startMs": 118070,
-   "endMs": 118370
-  },
-  {
-   "text": "not",
-   "startMs": 118370,
-   "endMs": 118570
-  },
-  {
-   "text": "the",
-   "startMs": 118570,
+   "startMs": 118330,
    "endMs": 118770
   },
   {
-   "text": "market's",
+   "text": "it,",
    "startMs": 118770,
-   "endMs": 119310
+   "endMs": 119070
+  },
+  {
+   "text": "not",
+   "startMs": 119070,
+   "endMs": 119270
+  },
+  {
+   "text": "the",
+   "startMs": 119270,
+   "endMs": 119470
+  },
+  {
+   "text": "market's",
+   "startMs": 119470,
+   "endMs": 120010
   },
   {
    "text": "creator.",
-   "startMs": 119310,
-   "endMs": 120640
+   "startMs": 120010,
+   "endMs": 121340
   },
   {
    "text": "Try",
-   "startMs": 120640,
-   "endMs": 120800
+   "startMs": 121340,
+   "endMs": 121500
   },
   {
    "text": "it",
-   "startMs": 120800,
-   "endMs": 120910
+   "startMs": 121500,
+   "endMs": 121610
   },
   {
    "text": "yourself.",
-   "startMs": 120910,
-   "endMs": 121540
+   "startMs": 121610,
+   "endMs": 122240
   }
  ],
  "scenes": [
@@ -1327,25 +1327,25 @@
    "id": "demo",
    "firstWord": 117,
    "startMs": 55880,
-   "endMs": 85180
+   "endMs": 85880
   },
   {
    "id": "real",
    "firstWord": 178,
-   "startMs": 85180,
-   "endMs": 95970
+   "startMs": 85880,
+   "endMs": 96670
   },
   {
    "id": "bad",
    "firstWord": 204,
-   "startMs": 95970,
-   "endMs": 106240
+   "startMs": 96670,
+   "endMs": 106940
   },
   {
    "id": "close",
    "firstWord": 227,
-   "startMs": 106240,
-   "endMs": 126940
+   "startMs": 106940,
+   "endMs": 127640
   }
  ]
 }

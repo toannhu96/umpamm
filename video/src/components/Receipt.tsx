@@ -8,6 +8,8 @@ interface ReceiptLine {
   /** Seconds from the start of the sequence when this line starts typing. */
   at: number;
   tone?: "ink" | "yes" | "no";
+  /** Characters per second; defaults to a steady typing speed. */
+  cps?: number;
 }
 
 interface ReceiptProps {
@@ -38,7 +40,7 @@ export function Receipt({ title, lines, width = 760 }: ReceiptProps) {
         {title}
       </div>
       {lines.map((line) => {
-        const typed = Math.max(0, Math.floor(((frame - seconds(line.at)) / 30) * CHARS_PER_SECOND));
+        const typed = Math.max(0, Math.floor(((frame - seconds(line.at)) / 30) * (line.cps ?? CHARS_PER_SECOND)));
         const palette = line.tone === "yes" ? color.yes : line.tone === "no" ? color.no : color.ink;
         return (
           <div key={line.text} style={{ minHeight: 46, color: palette, whiteSpace: "pre" }}>

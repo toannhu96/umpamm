@@ -42,10 +42,10 @@ export function BadCase() {
               { text: "Council ruled ........ NO", at: cue(SCENE, "council"), tone: "yes" },
               { text: "Challenger got ....... 0.03 SOL", at: cue(SCENE, "challenger") },
               { text: " ", at: 99 },
-              { text: "26 program tests ..... pass", at: cue(SCENE, "bonds.") + 0.2 },
-              { text: "42 unit tests ........ pass", at: cue(SCENE, "bonds.") + 0.45 },
-              { text: "43 devnet checks ..... pass", at: cue(SCENE, "bonds.") + 0.7 },
-              { text: "Live-page test ....... pass", at: cue(SCENE, "bonds.") + 0.95 },
+              { text: "26 program tests ..... pass", at: cue(SCENE, "took") - 0.3, cps: 140 },
+              { text: "42 unit tests ........ pass", at: cue(SCENE, "took") - 0.05, cps: 140 },
+              { text: "43 devnet checks ..... pass", at: cue(SCENE, "took") + 0.2, cps: 140 },
+              { text: "Live-page test ....... pass", at: cue(SCENE, "took") + 0.45, cps: 140 },
             ]}
           />
         </div>

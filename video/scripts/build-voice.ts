@@ -65,7 +65,7 @@ const SCENES: SceneScript[] = [
   {
     id: "demo",
     text: "Here's the live page, on devnet, with test dollars. Every market shows its reporters and its council. For this demo, I use a game that already ended, so it settles in minutes. I connect a test wallet and buy the Sharks for 10 dollars. Two bots report. The window runs out. Anyone can press settle. I do, and claim 19 dollars.",
-    gapAfterMs: 1200,
+    gapAfterMs: 1900,
     holds: { "Here's": 500, Every: 900, I: 1100, Two: 700, The: 600, Anyone: 300 },
   },
   {

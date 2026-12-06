@@ -122,7 +122,7 @@ export function How() {
             ))}
           </div>
         </div>
-        <div style={{ position: "absolute", left: mix(bondMove, STOPS[0].x - 20, STOPS[1].x + 220), top: mix(bondMove, LINE_Y - 150, LINE_Y + 300) - Math.sin(bondMove * Math.PI) * 80, opacity: frame >= wrongAt * 30 ? interpolate(bondMove, [0.85, 1], [1, 0.0], { extrapolateLeft: "clamp" }) : 0, padding: "8px 16px", background: color.no, color: color.card, fontFamily: font.text, fontWeight: 600, fontSize: 24, whiteSpace: "nowrap" }}>
+        <div style={{ position: "absolute", left: mix(bondMove, STOPS[0].x + 10, STOPS[1].x + 220), top: mix(bondMove, LINE_Y + 70, LINE_Y + 300) - Math.sin(bondMove * Math.PI) * 80, opacity: frame >= wrongAt * 30 ? interpolate(bondMove, [0.85, 1], [1, 0.0], { extrapolateLeft: "clamp" }) : 0, padding: "8px 16px", background: color.no, color: color.card, fontFamily: font.text, fontWeight: 600, fontSize: 24, whiteSpace: "nowrap" }}>
           wrong side’s bond →
         </div>
       </AbsoluteFill>

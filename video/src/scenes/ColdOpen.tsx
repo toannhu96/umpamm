@@ -52,8 +52,8 @@ export function ColdOpen() {
           </Label>
         </div>
         <div style={{ position: "absolute", left: 140, top: 230, display: "flex", flexDirection: "column", gap: 34 }}>
-          <TeamRow code="TB" score="0" at={cue(SCENE, "Tampa") - 0.1} scoreAt={cue(SCENE, "4–0.")} winner={false} />
-          <TeamRow code="OTT" score="4" at={cue(SCENE, "Ottawa") - 0.2} scoreAt={cue(SCENE, "4–0.") + 0.1} winner />
+          <TeamRow code="TB" score="0" at={0.2} scoreAt={0.55} winner={false} />
+          <TeamRow code="OTT" score="4" at={0.3} scoreAt={0.65} winner />
         </div>
         <div
           style={{
