@@ -27,7 +27,7 @@ export function BadCase() {
           </div>
           <div style={{ position: "relative", marginTop: 60, height: 90 }}>
             <div style={{ position: "absolute", left: mix(move, 0, 420), top: -Math.sin(move * Math.PI) * 60, opacity: frame >= (tookAt - 0.2) * 30 ? 1 : 0, padding: "12px 22px", background: color.flag, color: color.flagInk, fontFamily: font.display, fontWeight: 700, fontSize: 40 }}>
-              +0.03 SOL → challenger
+              +3 SOL → challenger
             </div>
           </div>
         </div>
@@ -36,12 +36,13 @@ export function BadCase() {
             title="SCRIPTED TEST · DEVNET"
             width={820}
             lines={[
+              { text: "Stake per report ..... 1 SOL", at: cue(SCENE, "I") + 0.2 },
               { text: "Reporters said ....... YES, YES", at: cue(SCENE, "wrong"), tone: "no" },
               { text: "Game result .......... NO", at: cue(SCENE, "wrong") + 0.5 },
               { text: "Challenges ........... 1", at: cue(SCENE, "challenge.") },
               { text: "Council ruled ........ NO", at: cue(SCENE, "council"), tone: "yes" },
-              { text: "Challenger got ....... 0.03 SOL", at: cue(SCENE, "challenger") },
-              { text: " ", at: 99 },
+              { text: "Challenger got ....... 3 SOL", at: cue(SCENE, "challenger"), tone: "yes" },
+              { text: "Wrong reports lost .... 2 SOL", at: cue(SCENE, "challenger") + 0.35, tone: "no" },
               { text: "26 program tests ..... pass", at: cue(SCENE, "took") - 0.3, cps: 140 },
               { text: "42 unit tests ........ pass", at: cue(SCENE, "took") - 0.05, cps: 140 },
               { text: "43 devnet checks ..... pass", at: cue(SCENE, "took") + 0.2, cps: 140 },

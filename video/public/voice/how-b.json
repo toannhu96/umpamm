@@ -1,0 +1,505 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/mac/.whisper-models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,030"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 30
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,030",
+				"to": "00:00:00,350"
+			},
+			"offsets": {
+				"from": 30,
+				"to": 350
+			},
+			"text": " After"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,350",
+				"to": "00:00:00,560"
+			},
+			"offsets": {
+				"from": 350,
+				"to": 560
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,560",
+				"to": "00:00:01,210"
+			},
+			"offsets": {
+				"from": 560,
+				"to": 1210
+			},
+			"text": " game,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,210",
+				"to": "00:00:01,350"
+			},
+			"offsets": {
+				"from": 1210,
+				"to": 1350
+			},
+			"text": " three"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,350",
+				"to": "00:00:01,630"
+			},
+			"offsets": {
+				"from": 1350,
+				"to": 1630
+			},
+			"text": " bots"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,630",
+				"to": "00:00:01,990"
+			},
+			"offsets": {
+				"from": 1630,
+				"to": 1990
+			},
+			"text": " check"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,990",
+				"to": "00:00:02,340"
+			},
+			"offsets": {
+				"from": 1990,
+				"to": 2340
+			},
+			"text": " three"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,340",
+				"to": "00:00:02,750"
+			},
+			"offsets": {
+				"from": 2340,
+				"to": 2750
+			},
+			"text": " sports"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,750",
+				"to": "00:00:03,340"
+			},
+			"offsets": {
+				"from": 2750,
+				"to": 3340
+			},
+			"text": " feeds."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,920",
+				"to": "00:00:03,940"
+			},
+			"offsets": {
+				"from": 3920,
+				"to": 3940
+			},
+			"text": " Each"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,940",
+				"to": "00:00:03,950"
+			},
+			"offsets": {
+				"from": 3940,
+				"to": 3950
+			},
+			"text": " one"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,950",
+				"to": "00:00:04,460"
+			},
+			"offsets": {
+				"from": 3950,
+				"to": 4460
+			},
+			"text": " stakes"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,460",
+				"to": "00:00:04,720"
+			},
+			"offsets": {
+				"from": 4460,
+				"to": 4720
+			},
+			"text": " one"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,720",
+				"to": "00:00:05,130"
+			},
+			"offsets": {
+				"from": 4720,
+				"to": 5130
+			},
+			"text": " soul"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,130",
+				"to": "00:00:05,230"
+			},
+			"offsets": {
+				"from": 5130,
+				"to": 5230
+			},
+			"text": " on"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,230",
+				"to": "00:00:05,490"
+			},
+			"offsets": {
+				"from": 5230,
+				"to": 5490
+			},
+			"text": " its"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,490",
+				"to": "00:00:06,300"
+			},
+			"offsets": {
+				"from": 5490,
+				"to": 6300
+			},
+			"text": " answer."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,840",
+				"to": "00:00:06,870"
+			},
+			"offsets": {
+				"from": 6840,
+				"to": 6870
+			},
+			"text": " Lie"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,870",
+				"to": "00:00:06,940"
+			},
+			"offsets": {
+				"from": 6870,
+				"to": 6940
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,940",
+				"to": "00:00:07,260"
+			},
+			"offsets": {
+				"from": 6940,
+				"to": 7260
+			},
+			"text": " you"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,260",
+				"to": "00:00:07,680"
+			},
+			"offsets": {
+				"from": 7260,
+				"to": 7680
+			},
+			"text": " lose"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,680",
+				"to": "00:00:08,240"
+			},
+			"offsets": {
+				"from": 7680,
+				"to": 8240
+			},
+			"text": " it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,760",
+				"to": "00:00:08,790"
+			},
+			"offsets": {
+				"from": 8760,
+				"to": 8790
+			},
+			"text": " When"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,790",
+				"to": "00:00:08,790"
+			},
+			"offsets": {
+				"from": 8790,
+				"to": 8790
+			},
+			"text": " two"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,790",
+				"to": "00:00:09,360"
+			},
+			"offsets": {
+				"from": 8790,
+				"to": 9360
+			},
+			"text": " agree,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,360",
+				"to": "00:00:09,440"
+			},
+			"offsets": {
+				"from": 9360,
+				"to": 9440
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,440",
+				"to": "00:00:10,160"
+			},
+			"offsets": {
+				"from": 9440,
+				"to": 10160
+			},
+			"text": " challenge"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,160",
+				"to": "00:00:10,670"
+			},
+			"offsets": {
+				"from": 10160,
+				"to": 10670
+			},
+			"text": " window"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,670",
+				"to": "00:00:11,320"
+			},
+			"offsets": {
+				"from": 10670,
+				"to": 11320
+			},
+			"text": " opens."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,840",
+				"to": "00:00:11,870"
+			},
+			"offsets": {
+				"from": 11840,
+				"to": 11870
+			},
+			"text": " Anyone"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,870",
+				"to": "00:00:12,140"
+			},
+			"offsets": {
+				"from": 11870,
+				"to": 12140
+			},
+			"text": " can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,140",
+				"to": "00:00:13,040"
+			},
+			"offsets": {
+				"from": 12140,
+				"to": 13040
+			},
+			"text": " dispute,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,040",
+				"to": "00:00:13,140"
+			},
+			"offsets": {
+				"from": 13040,
+				"to": 13140
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,140",
+				"to": "00:00:13,750"
+			},
+			"offsets": {
+				"from": 13140,
+				"to": 13750
+			},
+			"text": " council"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,750",
+				"to": "00:00:14,330"
+			},
+			"offsets": {
+				"from": 13750,
+				"to": 14330
+			},
+			"text": " rules,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,330",
+				"to": "00:00:14,550"
+			},
+			"offsets": {
+				"from": 14330,
+				"to": 14550
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,550",
+				"to": "00:00:15,010"
+			},
+			"offsets": {
+				"from": 14550,
+				"to": 15010
+			},
+			"text": " whoever"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,010",
+				"to": "00:00:15,210"
+			},
+			"offsets": {
+				"from": 15010,
+				"to": 15210
+			},
+			"text": " was"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,210",
+				"to": "00:00:15,770"
+			},
+			"offsets": {
+				"from": 15210,
+				"to": 15770
+			},
+			"text": " wrong"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,770",
+				"to": "00:00:15,890"
+			},
+			"offsets": {
+				"from": 15770,
+				"to": 15890
+			},
+			"text": " loses"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,890",
+				"to": "00:00:16,230"
+			},
+			"offsets": {
+				"from": 15890,
+				"to": 16230
+			},
+			"text": " their"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,230",
+				"to": "00:00:16,820"
+			},
+			"offsets": {
+				"from": 16230,
+				"to": 16820
+			},
+			"text": " stake."
+		}
+	]
+}

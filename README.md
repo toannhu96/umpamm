@@ -45,6 +45,12 @@ create_market ──► Open ──report × quorum──► Proposed ──wind
 
 Trading, liquidity and claiming winnings all go straight to pm-AMM. The resolver is not in that path.
 
+### Stakes
+
+Every report and every challenge locks a stake (the program calls it a bond) in SOL. A wrong report loses its stake to whoever was right, so lying has a price. The demo and live reporter sets use **1 SOL per report or challenge**; the first sets, used for the Dec 5 games, used 0.01 SOL, which was too cheap to deter anyone. The reporter bots claim their stake back on their own once a market they reported correctly is settled.
+
+The stake is fixed per reporter set. It should be worth more than anyone could win by lying, so whoever creates a market has to pick a set whose stake fits the market's size. The program does not check this (see Known limits).
+
 ### What happens in the awkward cases
 
 | Case | Result |
@@ -88,7 +94,7 @@ The resolver removes the single creator key. It does not remove trust. This is w
 
 ## Known limits
 
-- **Market size is not capped.** Trading goes straight to pm-AMM, so the resolver cannot limit how much is at stake. Bonds are fixed per reporter set, so they can be small next to a large market.
+- **Market size is not capped.** Trading goes straight to pm-AMM, so the resolver cannot limit how much is at stake. Stakes are fixed per reporter set (1 SOL in the demo sets), so they can be small next to a large market.
 - **A market must close before the game starts.** Otherwise traders buy the known result. The program cannot check a game's start time; whoever creates the market must set the end time correctly. (The devnet test deliberately uses a finished game.)
 - **pm-AMM has only YES and NO.** There is no "void". A cancelled game resolves NO.
 - **A game that is simply late** (not final by the end of the grace period) is not reported by the bots; it goes to the council.
@@ -144,8 +150,8 @@ pnpm market:create nhl:2026-12-05:TB@OTT:OTT 2026-12-06T00:00:00Z 100
 - The public devnet RPC rate-limits. Set `VITE_RPC_URL` to another devnet endpoint if the board fails to load. That value ends up in the public bundle, so do not put a private key in it.
 - `market:create` makes a market that closes at the time you give, which must be the game's start, and seeds it with liquidity at 50%. Markets only settle if the three reporter bots are running after the game.
 - `pnpm e2e:web` tests the live page end to end (Playwright). The page finds a Wallet Standard test wallet the way it finds an installed wallet; the wallet's key stays in the test process, which checks each transaction (fee payer, known programs) before signing it. Steps, all through the page's own buttons: get test dollars from the faucet, buy YES for 10 mUSDC, wait for the market to close, two reporter bots read live feeds and report, wait out the challenge window, settle, claim. Token and SOL balances are checked on-chain after each step. The market uses a finished game so the run takes minutes.
-- Passed against https://umpamm.vercel.app on 2026-12-06, twice. Last run: bought 19.011 YES for 10 mUSDC (the page quoted 19.01), claimed 19.011 mUSDC. Claim: `GBtCs4suSfiq8vKAugRJhZEGptaQZWEsX7d2bodqsu8sMB6vD2xB3ev2JDzkawyJ79vhyR6k2399nKY21aErkFv`.
-- ESPN's CDN refuses headless browsers, so in a headless run the page shows "No score from ESPN". Scores only decorate the page; real visitors see them. `--headed` runs show them.
+- Passed against https://umpamm.vercel.app on 2026-12-06, three times. The last run used the 1 SOL reporter set: bought 19.011 YES for 10 mUSDC (the page quoted 19.01), claimed 19.011 mUSDC (`3FCo9pnYhdQ3fyxVMX1JG4umgMUi3KVZksAGMWrwcSGCbjACbAchC5RHN42kzT8M3FQGk1xckr3wfpZ5pjN5FSgW`), and both reporter bots then claimed their 1 SOL stakes back on their own, which the test also checks.
+- ESPN's CDN refuses headless browsers, so in a headless run the page shows "No score from ESPN". Scores only decorate the page; real visitors see them. `--headed` runs show them. ESPN also fails now and then; the page now keeps the last score it had instead of going blank.
 - Not checked: a real browser wallet extension, the "send to the council" button, Firefox and Safari, and automated accessibility or performance tools.
 
 ### Hosting the page
@@ -178,7 +184,7 @@ Four markets were created before puck drop on real NHL games with reporter set `
 
 - **Script:** `video/script.md`. It was scored by a separate reviewer model on ten criteria (hook, clarity, proof, honesty and so on) and revised until it scored 9.1 out of 10.
 - **Voice:** the builder's own cloned voice, generated with ElevenLabs (eleven_v4) in one continuous take. `pnpm video:voice` adds breathing room at sentence and scene breaks and aligns the script to Whisper word timings; captions and every animation are cued to those words.
-- **Footage:** screenshots from the passing `pnpm e2e:web --headed` run against the live page. Every number on screen comes from a real run.
+- **Footage:** screenshots from the passing `pnpm e2e:web --headed` run against the live page with the 1 SOL reporter set. Every number on screen comes from a real run. The "finished game" push-in uses the frame from that run where ESPN's score had loaded.
 - **Music:** an instrumental bed generated with ElevenLabs music, kept well under the voice.
 - The voice and music files are not committed, because the voice is a personal voice clone.
 
@@ -188,6 +194,12 @@ pnpm video:render    # writes video/out/umpamm-demo.mp4
 ```
 
 ## Devnet results
+
+### With 1 SOL stakes (2026-12-06)
+
+`pnpm e2e:devnet` again, with a new reporter set (`73CBaqU7abFK3nhtnP5gGDhMYcVKkYF6QjvkcpKFQtGb`) staking 1 SOL per report or challenge. Exit code 0, 43 checks passed. In the dispute path the two wrong reporters lost 1 SOL each and the challenger collected 3 SOL (its own stake plus both lost stakes); in the happy path both correct reporters got their 1 SOL back. Between the two scenarios the test refills the two reporters from the challenger's winnings, because all these wallets are ours and devnet SOL is limited. Full log: [docs/devnet-run-2026-12-06-1sol.txt](docs/devnet-run-2026-12-06-1sol.txt).
+
+### First run, 0.01 SOL stakes (2026-12-05)
 
 Run on 2026-12-05 with `pnpm e2e:devnet` against the deployed program. Exit code 0, 43 checks passed, nothing skipped.
 

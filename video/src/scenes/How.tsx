@@ -80,7 +80,9 @@ export function How() {
   const branch = progress(frame, disputeAt, councilAt);
   const wrongAt = cue(SCENE, "wrong");
   const bondMove = progress(frame, wrongAt, wrongAt + 1.0);
-  const finalAt = cue(SCENE, "bond.", 2);
+  const finalAt = cue(SCENE, "stake.");
+  const lieAt = cue(SCENE, "Lie,");
+  const lie = enter(frame, lieAt, snappy) * (1 - progress(frame, cue(SCENE, "When") + 0.2, cue(SCENE, "When") + 0.5));
   const line = progress(frame, agreeAt, finalAt);
   return (
     <Backdrop tone="paper">
@@ -99,8 +101,8 @@ export function How() {
         ))}
         <div style={{ position: "absolute", left: STOPS[0].x, top: LINE_Y - 3, width: (STOPS[2].x - STOPS[0].x) * line, height: 6, background: color.ink }} />
         <div style={{ position: "absolute", left: STOPS[0].x + (STOPS[2].x - STOPS[0].x) * line, top: LINE_Y - 3, width: (STOPS[2].x - STOPS[0].x) * (1 - line), height: 6, background: color.rule }} />
-        <Report y={ROW_Y[0]} at={cue(SCENE, "posts")} text="YES · 0.01 SOL bond" tone="yes" />
-        <Report y={ROW_Y[2]} at={cue(SCENE, "posts") + 0.25} text="YES · 0.01 SOL bond" tone="yes" />
+        <Report y={ROW_Y[0]} at={cue(SCENE, "stakes")} text="YES · 1 SOL staked" tone="yes" />
+        <Report y={ROW_Y[2]} at={cue(SCENE, "stakes") + 0.25} text="YES · 1 SOL staked" tone="yes" />
         <Stop title={STOPS[0].title} x={STOPS[0].x} litAt={agreeAt}>
           <div style={{ position: "absolute", left: -10, top: 135, width: 300, whiteSpace: "nowrap", fontFamily: font.text, fontSize: 26, fontWeight: 600, color: color.yes, opacity: enter(frame, agreeAt + 0.2) }}>2 of 3 agree ✓</div>
         </Stop>
@@ -123,7 +125,10 @@ export function How() {
           </div>
         </div>
         <div style={{ position: "absolute", left: mix(bondMove, STOPS[0].x + 10, STOPS[1].x + 220), top: mix(bondMove, LINE_Y + 190, LINE_Y + 300) - Math.sin(bondMove * Math.PI) * 80, opacity: frame >= wrongAt * 30 ? interpolate(bondMove, [0.85, 1], [1, 0.0], { extrapolateLeft: "clamp" }) : 0, padding: "8px 16px", background: color.no, color: color.card, fontFamily: font.text, fontWeight: 600, fontSize: 24, whiteSpace: "nowrap" }}>
-          wrong side’s bond →
+          wrong side’s stake →
+        </div>
+        <div style={{ position: "absolute", left: STOPS[0].x - 40, top: LINE_Y + 190, opacity: lie, transform: `scale(${0.9 + lie * 0.1})`, padding: "10px 18px", border: `4px solid ${color.no}`, background: color.card, color: color.no, fontFamily: font.display, fontWeight: 700, fontSize: 40, whiteSpace: "nowrap" }}>
+          LIE → LOSE THE 1 SOL
         </div>
       </AbsoluteFill>
     </Backdrop>

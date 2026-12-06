@@ -1,6 +1,7 @@
 /**
  * A reporter bot: one key, one feed. It watches the markets of one reporter
- * set, reports finished games, and finalizes markets whose outcome is settled.
+ * set, reports finished games, finalizes markets whose outcome is settled, and
+ * claims its stake back from markets it reported correctly.
  *
  * Run: REPORTER_KEYPAIR=keys/reporter-espn.json FEED=espn REPORTER_SET=<address> pnpm bot
  */
@@ -9,6 +10,7 @@ import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import {
   assertNotMainnet,
   chainTime,
+  claimBondIx,
   fetchReporterSet,
   fetchResolutionsForSet,
   finalizeIx,
@@ -21,7 +23,7 @@ import {
   type ReporterSetView,
   type ResolutionView,
 } from "../../client/src";
-import { outcomeFor } from "./decide";
+import { hasStakeToClaim, outcomeFor } from "./decide";
 import { espnFeed } from "./feeds/espn";
 import { nhlFeed } from "./feeds/nhl";
 import { theSportsDbFeed } from "./feeds/thesportsdb";
@@ -43,7 +45,7 @@ export interface ReporterContext {
 }
 
 export interface BotAction {
-  kind: "report" | "finalize";
+  kind: "report" | "finalize" | "claim";
   market: PublicKey;
   outcome?: Outcome;
   signature: string;
@@ -91,6 +93,15 @@ async function handleMarket(
       [ctx.reporter],
     );
     return { kind: "report", market: resolution.market, outcome, signature };
+  }
+
+  if (hasStakeToClaim(resolution, myIndex)) {
+    const signature = await sendIxs(
+      ctx.programs.connection,
+      [await claimBondIx(ctx.programs, ref, me)],
+      [ctx.reporter],
+    );
+    return { kind: "claim", market: resolution.market, signature };
   }
 
   if (canFinalize(resolution, set, now)) {

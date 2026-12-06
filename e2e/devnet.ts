@@ -77,7 +77,10 @@ const MARKET_SECONDS = 330;
 const DISPUTE_WINDOW = 60;
 const REPORT_GRACE = 120;
 const COUNCIL_TIMEOUT = 120;
-const BOND = 0.01 * LAMPORTS_PER_SOL;
+/** Stake per report or challenge: large enough that lying is expensive. */
+const BOND = 1 * LAMPORTS_PER_SOL;
+const BOND_SOL = BOND / LAMPORTS_PER_SOL;
+const FEES_SOL = 0.03;
 
 const RULE_YES = "nhl:2026-12-04:SJ@NYI:SJ"; // San Jose won, so YES
 const RULE_NO = "nhl:2026-12-04:SJ@NYI:NYI"; // the Islanders lost, so NO
@@ -154,8 +157,10 @@ async function main(): Promise<void> {
   const solTargets: [Keypair, number][] = [
     [lp, 0.02],
     [trader, 0.02],
-    [disputer, 0.03],
-    ...Object.values(reporters).map((r): [Keypair, number] => [r, 0.04]),
+    // The disputer stakes once; two reporters stake in B now and in A later
+    // (refilled from the disputer's winnings in between); the third only finalizes.
+    [disputer, BOND_SOL + FEES_SOL],
+    ...Object.values(reporters).map((r, index): [Keypair, number] => [r, index < 2 ? BOND_SOL + FEES_SOL : FEES_SOL]),
     ...council.map((c): [Keypair, number] => [c, 0.005]),
   ];
   const topUps: TransactionInstruction[] = [];
@@ -222,7 +227,8 @@ async function main(): Promise<void> {
     const sameKeys =
       found.reporters.every((k, i) => k.equals(setParams.reporters[i])) &&
       found.council.every((k, i) => k.equals(setParams.council[i])) &&
-      found.disputeWindow === DISPUTE_WINDOW;
+      found.disputeWindow === DISPUTE_WINDOW &&
+      found.bondLamports === BigInt(BOND);
     if (sameKeys) break;
   }
   out(`  reporter set ${reporterSet.toBase58()}`);
@@ -341,6 +347,17 @@ async function main(): Promise<void> {
   expectEqual("[B] trader mUSDC change on claim", (await musdc(trader.publicKey)) - traderBeforeB, noBought);
 
   // ---------------------------------------------------- A: happy path
+  // The two reporters lost their B stakes to the disputer. Our wallets only pass
+  // SOL between each other, so refill them from those winnings for scenario A.
+  const refills: TransactionInstruction[] = [];
+  for (const reporter of [reporters.espn, reporters.thesportsdb]) {
+    const missing = BOND + FEES_SOL * LAMPORTS_PER_SOL - (await sol(reporter.publicKey));
+    if (missing > 0) {
+      refills.push(SystemProgram.transfer({ fromPubkey: disputer.publicKey, toPubkey: reporter.publicKey, lamports: Math.ceil(missing) }));
+    }
+  }
+  if (refills.length > 0) await step("refill the two reporters' stakes from the disputer's winnings", refills, [disputer]);
+
   out("\n== A. Happy path: reporter bots read their feeds");
   const resolutionA = deriveResolution(a.market);
   const bondsBeforeA = await sol(resolutionA);

@@ -16,7 +16,7 @@ const CONTENT_WIDTH = FRAME_WIDTH;
 const CONTENT_HEIGHT = Math.round((FRAME_WIDTH * 900) / 1440);
 const FADE_SECONDS = 0.25;
 const PAGE_URL = "umpamm.vercel.app";
-const CLAIM_SIGNATURE = "GBtCs4suSfiq8vKAugRJhZEGptaQZWEsX7d2bodqsu8sMB6vD2xB3ev2JDzkawyJ79vhyR6k2399nKY21aErkFv";
+const CLAIM_SIGNATURE = "3FCo9pnYhdQ3fyxVMX1JG4umgMUi3KVZksAGMWrwcSGCbjACbAchC5RHN42kzT8M3FQGk1xckr3wfpZ5pjN5FSgW";
 const EXPLORER_URL = `explorer.solana.com/tx/${CLAIM_SIGNATURE.slice(0, 10)}…?cluster=devnet`;
 
 interface Click {
@@ -47,7 +47,7 @@ function takes(): Take[] {
   const claim = cue(SCENE, "claim");
   const end = (sceneOf(SCENE).endMs - sceneOf(SCENE).startMs) / 1000 - 0.2;
   return [
-    { image: "01-market-open", from: 0, to: every, url: PAGE_URL, shots: [{ at: 0, x: 0.5, y: 0.5, zoom: 1 }, { at: every, x: 0.5, y: 0.54, zoom: 1.06 }] },
+    { image: "01-market-open", from: 0, to: every, url: PAGE_URL, shots: [{ at: 0, x: 0.36, y: 0.4, zoom: 1.3 }, { at: every, x: 0.34, y: 0.38, zoom: 1.45 }] },
     {
       image: "01b-officials",
       from: every,
@@ -55,7 +55,7 @@ function takes(): Take[] {
       url: PAGE_URL,
       shots: [{ at: every, x: 0.7, y: 0.32, zoom: 1.3 }, { at: every + 1.1, x: 0.7, y: 0.5, zoom: 2.0 }, { at: forDemo, x: 0.7, y: 0.53, zoom: 2.08 }],
     },
-    { image: "01-market-open", from: forDemo, to: connect - 0.2, url: PAGE_URL, shots: [{ at: forDemo, x: 0.71, y: 0.8, zoom: 1.7 }, { at: connect, x: 0.71, y: 0.82, zoom: 1.9 }] },
+    { image: "02-wallet-connected", from: forDemo, to: connect - 0.2, url: PAGE_URL, shots: [{ at: forDemo, x: 0.71, y: 0.8, zoom: 1.7 }, { at: connect, x: 0.71, y: 0.82, zoom: 1.9 }] },
     {
       image: "02-wallet-connected",
       from: connect - 0.2,
@@ -168,7 +168,7 @@ export function DemoScene() {
         <div style={{ opacity: frameIn, transform: `translateY(${(1 - frameIn) * 80}px) scale(${0.95 + frameIn * 0.05})` }}>
           <BrowserFrame url={frame >= seconds(explorerAt) ? EXPLORER_URL : PAGE_URL} width={FRAME_WIDTH} height={CONTENT_HEIGHT + 52}>
             {list.map((take) => (
-              <Sequence key={`${take.image}-${take.from}`} from={seconds(take.from)} durationInFrames={Math.max(1, seconds(take.to - take.from))} premountFor={15}>
+              <Sequence key={`${take.image}-${take.from}`} from={seconds(take.from)} durationInFrames={Math.max(1, seconds(take.to - take.from + FADE_SECONDS))} premountFor={15}>
                 <TakeView take={take} />
               </Sequence>
             ))}
@@ -178,6 +178,9 @@ export function DemoScene() {
       </AbsoluteFill>
       <Callout at={0.4} until={cue(SCENE, "Every") - 0.5} top={92}>
         <Label at={0.4} tone="ink" size={26}>Live page · Solana devnet · test dollars</Label>
+      </Callout>
+      <Callout at={cue(SCENE, "Every") + 0.9} until={forDemo - 0.3} top={92}>
+        <Label at={cue(SCENE, "Every") + 0.9} tone="no" size={26}>Each report stakes 1 SOL · a wrong one loses it</Label>
       </Callout>
       <Callout at={forDemo + 0.3} until={connect - 0.3} top={92}>
         <Label at={forDemo + 0.3} tone="flag" size={26}>Finished game · demo only · real markets close at puck drop</Label>

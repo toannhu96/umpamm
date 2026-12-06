@@ -34,6 +34,8 @@ export interface ResolutionView {
   disputedAt: number;
   finalOutcome: number;
   reports: number[];
+  /** Whether each reporter has pulled its stake after settlement. */
+  reporterClaimed: boolean[];
   councilVotes: number[];
   disputer: PublicKey | null;
   payoutPerWinner: bigint;
@@ -96,6 +98,7 @@ function toResolution(address: PublicKey, raw: Record<string, unknown>): Resolut
     disputedAt: num(raw.disputedAt),
     finalOutcome: raw.finalOutcome as number,
     reports: Array.from(raw.reports as number[]),
+    reporterClaimed: Array.from(raw.reporterClaimed as boolean[]),
     councilVotes: Array.from(raw.councilVotes as number[]),
     disputer: disputer.equals(PublicKey.default) ? null : disputer,
     payoutPerWinner: big(raw.payoutPerWinner),

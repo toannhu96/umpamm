@@ -78,3 +78,12 @@ export async function fetchScoreboard(rule: Rule): Promise<unknown> {
   if (!response.ok) throw new Error(`ESPN answered ${response.status}`);
   return response.json();
 }
+
+/**
+ * Scores after a refresh: fresh ones win, and a market the feed did not
+ * answer for this time keeps its last known score instead of going blank.
+ */
+export const mergeScores = (
+  previous: Record<string, Score>,
+  fresh: Record<string, Score>,
+): Record<string, Score> => ({ ...previous, ...fresh });

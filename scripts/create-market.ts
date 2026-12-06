@@ -10,7 +10,7 @@
  * reporter set is created on first use with windows meant for real games.
  */
 import { join } from "node:path";
-import { Connection } from "@solana/web3.js";
+import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
 
 import { assertNotMainnet, chainTime, loadKeypair, loadPrograms } from "../client/src";
 import { parseRule } from "../bots/src/rule";
@@ -19,13 +19,17 @@ import { MUSDC_UNIT, seedMarket } from "./seed-market";
 const RPC_URL = process.env.RPC_URL ?? "https://api.devnet.solana.com";
 const KEYS_DIR = join(__dirname, "..", "keys");
 
-/** The reporter set used for markets on real upcoming games; SET_ID picks another existing one. */
-const LIVE_SET_ID = Number(process.env.SET_ID ?? 2);
+/**
+ * The reporter set for markets on real upcoming games (1 SOL stake per report);
+ * SET_ID picks another. Set 2 was the first live set, with 0.01 SOL stakes.
+ */
+const LIVE_SET_ID = Number(process.env.SET_ID ?? 4);
 const LIVE_WINDOWS = {
   disputeWindow: 10 * 60,
   /** A game can run three hours or more after the market closes at its start. */
   reportGrace: 8 * 60 * 60,
   councilTimeout: 2 * 60 * 60,
+  bondLamports: LAMPORTS_PER_SOL,
 };
 /** pm-AMM rejects markets that close within 300 seconds. */
 const MIN_SECONDS_TO_CLOSE = 330;

@@ -20,12 +20,15 @@ import { parseRule } from "../bots/src/rule";
 export const MUSDC = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 export const MUSDC_UNIT = 1_000_000;
 const EVEN_PRICE_BPS = 5_000;
-const BOND_LAMPORTS = 0.01 * LAMPORTS_PER_SOL;
+/** Each report or challenge stakes this much; a wrong one loses it. */
+export const DEFAULT_BOND_LAMPORTS = 1 * LAMPORTS_PER_SOL;
 
 export interface SetWindows {
   disputeWindow: number;
   reportGrace: number;
   councilTimeout: number;
+  /** Stake per report or challenge. */
+  bondLamports?: number;
 }
 
 export interface SeedMarketInput {
@@ -62,8 +65,10 @@ export async function seedMarket(input: SeedMarketInput): Promise<SeededMarket> 
       quorum: 2,
       council: input.council,
       councilThreshold: 2,
-      ...input.windows,
-      bondLamports: BOND_LAMPORTS,
+      disputeWindow: input.windows.disputeWindow,
+      reportGrace: input.windows.reportGrace,
+      councilTimeout: input.windows.councilTimeout,
+      bondLamports: input.windows.bondLamports ?? DEFAULT_BOND_LAMPORTS,
     };
     signatures.reporterSet = await sendIxs(
       input.connection,

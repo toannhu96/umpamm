@@ -38,9 +38,11 @@ const SHOTS_DIR = join(__dirname, "artifacts", "shots");
 /** Pause between visible actions so the recording can be followed; 0 for speed. */
 const BEAT_MS = Number(process.env.BEAT_MS ?? 1200);
 
-/** Reporter set 1 has demo windows: 60 s to challenge, 120 s grace. */
-const DEMO_SET_ID = 1;
-const DEMO_WINDOWS = { disputeWindow: 60, reportGrace: 120, councilTimeout: 120 };
+/** Demo windows (60 s to challenge, 120 s grace) and a 1 SOL stake per report. */
+const DEMO_SET_ID = 3;
+const BOND_LAMPORTS = LAMPORTS_PER_SOL;
+const DEMO_WINDOWS = { disputeWindow: 60, reportGrace: 120, councilTimeout: 120, bondLamports: BOND_LAMPORTS };
+const REPORTER_FEES = 0.03 * LAMPORTS_PER_SOL;
 const RULE = "nhl:2026-12-04:SJ@NYI:SJ"; // San Jose won 3-2, so YES
 const SECONDS_TO_CLOSE = 345;
 const LIQUIDITY_UNITS = 100n * BigInt(MUSDC_UNIT);
@@ -112,6 +114,16 @@ test("a visitor trades a market on the live page from open to paid", async ({ pa
       );
       out(`tx  fund test wallet with SOL  ${signature}`);
     }
+  });
+
+  await test.step("give the two reporting bots enough SOL to stake", async () => {
+    const transfers = [];
+    for (const name of ["espn", "nhl"]) {
+      const reporter = key(`reporter-${name}`).publicKey;
+      const missing = BOND_LAMPORTS + REPORTER_FEES - (await connection.getBalance(reporter));
+      if (missing > 0) transfers.push(SystemProgram.transfer({ fromPubkey: deployer.publicKey, toPubkey: reporter, lamports: missing }));
+    }
+    if (transfers.length > 0) out(`tx  fund reporters for stakes  ${await sendIxs(connection, transfers, [deployer], 200_000)}`);
   });
 
   const seeded = await test.step("create a market that closes in under six minutes", async () => {
@@ -263,6 +275,24 @@ test("a visitor trades a market on the live page from open to paid", async ({ pa
     out(`ok  claimed ${Number(bought) / MUSDC_UNIT} mUSDC for 10 staked`);
     await page.waitForTimeout(BEAT_MS);
     await shot(page, "09-claimed");
+
+    // Both reporters were right, so each bot pulls its 1 SOL stake back.
+    for (const name of ["espn", "nhl"]) {
+      const reporter = key(`reporter-${name}`);
+      const before = await connection.getBalance(reporter.publicKey);
+      const actions = await runOnce({
+        programs: loadPrograms(connection, reporter),
+        reporter,
+        feed: FEEDS[name],
+        reporterSet: seeded.reporterSet,
+        log: (message) => out(`    bot ${message}`),
+      });
+      const claimed = actions.find((action) => action.kind === "claim" && action.market.equals(seeded.market));
+      expect(claimed, `${name} bot claimed its stake`).toBeTruthy();
+      const gained = (await connection.getBalance(reporter.publicKey)) - before;
+      expect(gained, `${name} stake returned, less one fee`).toBeGreaterThan(BOND_LAMPORTS - 20_000);
+      out(`tx  ${name} bot claims 1 SOL stake ${claimed!.signature}`);
+    }
 
     // The same transaction as the public explorer shows it.
     const explorer = await page.context().newPage();

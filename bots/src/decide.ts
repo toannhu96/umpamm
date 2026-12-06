@@ -19,3 +19,25 @@ export function outcomeFor(rule: Rule, result: GameResult): Outcome | null {
       return null;
   }
 }
+
+/** The parts of a resolution that decide whether a reporter can claim its stake back. */
+export interface ClaimView {
+  state: string;
+  finalOutcome: number;
+  reports: number[];
+  reporterClaimed: boolean[];
+  payoutPerWinner: bigint;
+}
+
+/**
+ * True once a market is settled and this reporter reported the final outcome
+ * and has not yet pulled its stake (plus any share of wrong reporters' stakes).
+ */
+export function hasStakeToClaim(resolution: ClaimView, reporterIndex: number): boolean {
+  return (
+    resolution.state === "finalized" &&
+    resolution.payoutPerWinner > 0n &&
+    resolution.reports[reporterIndex] === resolution.finalOutcome &&
+    !resolution.reporterClaimed[reporterIndex]
+  );
+}
