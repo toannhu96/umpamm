@@ -28,6 +28,8 @@ function paginate(words: Word[]): Word[][] {
 
 const PAGES = paginate(timeline.words);
 const LINGER_MS = 400;
+/** Longest a single word may hold its page, so captions clear during pauses. */
+const MAX_WORD_MS = 900;
 
 interface CaptionsProps {
   /** Dark scenes get light text; paper scenes get ink text. */
@@ -39,7 +41,8 @@ export function Captions({ tone }: CaptionsProps) {
   const frame = useCurrentFrame();
   const ms = (frame / FPS) * 1000;
   const page = PAGES.find((candidate, index) => {
-    const end = Math.min(candidate[candidate.length - 1].endMs + LINGER_MS, PAGES[index + 1]?.[0].startMs ?? Infinity);
+    const last = candidate[candidate.length - 1];
+    const end = Math.min(Math.min(last.endMs, last.startMs + MAX_WORD_MS) + LINGER_MS, PAGES[index + 1]?.[0].startMs ?? Infinity);
     return ms >= candidate[0].startMs - 80 && ms < end;
   });
   if (!page) return null;

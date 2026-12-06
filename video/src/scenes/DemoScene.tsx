@@ -73,8 +73,8 @@ function takes(): Take[] {
       shots: [{ at: buy - 0.1, x: 0.7, y: 0.52, zoom: 1.8 }, { at: buy + 1.2, x: 0.7, y: 0.52, zoom: 1.85 }, { at: buy + 1.9, x: 0.71, y: 0.63, zoom: 2.1 }],
       clicks: [{ x: 0.706, y: 0.497, at: buy + 0.9 }],
     },
-    { image: "07-challenge-window", from: twoBots + 0.45, to: windowAt - 0.1, url: PAGE_URL, shots: [{ at: twoBots + 0.45, x: 0.72, y: 0.6, zoom: 2.0 }, { at: windowAt, x: 0.72, y: 0.64, zoom: 2.05 }] },
-    { image: "07-challenge-window", from: windowAt - 0.1, to: anyone, url: PAGE_URL, shots: [{ at: windowAt - 0.1, x: 0.735, y: 0.15, zoom: 1.9 }, { at: anyone, x: 0.74, y: 0.14, zoom: 1.95 }] },
+    { image: "07-challenge-window", from: twoBots + 0.45, to: windowAt - 0.1, url: PAGE_URL, shots: [{ at: twoBots + 0.45, x: 0.71, y: 0.6, zoom: 1.85 }, { at: windowAt, x: 0.71, y: 0.63, zoom: 1.9 }] },
+    { image: "07-challenge-window", from: windowAt - 0.1, to: anyone, url: PAGE_URL, shots: [{ at: windowAt - 0.1, x: 0.72, y: 0.17, zoom: 1.72 }, { at: anyone, x: 0.72, y: 0.16, zoom: 1.78 }] },
     {
       image: "07b-settle-button",
       from: anyone,
